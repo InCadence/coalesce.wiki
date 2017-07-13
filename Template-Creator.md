@@ -1,7 +1,11 @@
-# How to Run
+## How to Run
+[Documentation on how startup the service (which ports etc)]
 
-# Creating Templates
+## Creating / Modify Templates
+[Documentation on how to create and modify templates]
 
-# Loading Templates
+## Loading Templates
+[Documentation on how to load existing templates]
 
-# How to Configure
+## How to Configure
+[Documentation on how to configure which perissters to use etc]
