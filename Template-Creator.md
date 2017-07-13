@@ -1,3 +1,6 @@
+## Description
+This UI is to aid in the creation and management of Coalesce templates within a repository. 
+
 ## How to Run
 [Documentation on how startup the service (which ports etc)]
 
