@@ -6,8 +6,11 @@ After including the plug-in, configured as below.  The plug-in will run and gene
 
 ## How to Configure
 The Plug-in requires the following set-up in your the pom of your project.
-<plugin>
-        <groupId>com.incadencecorp.coalesce.plugins</groupId>
+
+
+
+	<plugin>
+	<groupId>com.incadencecorp.coalesce.plugins</groupId>
 	<artifactId>template2java-maven-plugin</artifactId>
 	<version>0.0.25-SNAPSHOT</version>
 	<dependencies>
@@ -29,4 +32,4 @@ The Plug-in requires the following set-up in your the pom of your project.
 	     </execution>
 	</executions>
 	</plugin>
-</plugins>
+ 
