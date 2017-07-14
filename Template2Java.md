@@ -3,6 +3,7 @@ This is a Maven plug-in designed to generate code from a Coalesce template repos
 
 ## How to Run
 After including the plug-in, configured as below.  The plug-in will run and generate code during the maven compile phase.
+Or call mvn compile on the project that contains the plug-in.
 
 ## How to Configure
 The Plug-in requires the following set-up in your the pom of your project.
