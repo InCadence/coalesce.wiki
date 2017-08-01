@@ -1,6 +1,6 @@
 # CoalescePersisterWrapper 
 
-This implementation is a wrapper for the ICoalescePersistor interface allowing filters to be specified to either exclude or include entities from being saved by the specified persister. Wild cards (*) can be used.
+This implementation is a wrapper for the ICoalescePersistor interface allowing filters to be specified to either exclude or include entities from being saved by the specified persister. 
 
 ## Artifact
 
@@ -42,4 +42,4 @@ This example wraps a postgres persister and will filter out any object with the 
         </argument>
     </bean>
 
-In your blueprint where you would have specified the posgres persister, you would instead use postgresfilter.
+In your blueprint where you would have specified the posgres persister, you would instead use postgresfilter. The (*) is the same as passing in no arguments and will result in that parameter being ignored. 
