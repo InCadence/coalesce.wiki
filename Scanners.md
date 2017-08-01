@@ -43,6 +43,18 @@ After a successful scan it records the start time of that scan and sequential sc
         </property>
     </bean>
 
+You can place the parameters within the property file specified by the PropertyLoader or you can pass them in directory through the properties setter. 
+
+    <bean class="com.incadencecorp.coalesce.synchronizer.service.scanners.AfterLastModifiedScanImpl" init-method="setup">
+        ...
+        <property name="properties">
+            <map>
+                <entry key="com.incadencecorp.scanners.lastscan" value="2017-07-9T12:00:00.000Z" />
+                <entry key="com.incadencecorp.scanners.days" value="10" />
+            </map>
+        </property>
+    </bean>
+
 ## File Scanner
 
 This implementation checks a directory for files that have been created where the filename is the entity's key. You can pair this with the FileHandlerImpl.
