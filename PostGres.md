@@ -1,7 +1,8 @@
 # PostGres
 
-Use the following artifact to connect a Coalesce application to a Postgres data store. 
+This implementation connects to a Postgres datastore.
 
+## Artifact
     <artifact>
         <groupId>com.incadencecorp.coalesce</groupId>
         <artifactId>coalesce-framework-persister-postgresql</artifactId>
