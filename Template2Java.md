@@ -8,29 +8,27 @@ Or call mvn compile on the project that contains the plug-in.
 ## How to Configure
 The Plug-in requires the following set-up in your the pom of your project.
 
-
-
-	<plugin>
-	<groupId>com.incadencecorp.coalesce.plugins</groupId>
-	<artifactId>template2java-maven-plugin</artifactId>
-	<version>0.0.25-SNAPSHOT</version>
-	<dependencies>
-	     <dependency>
-		<groupId>[your persister groupId]</groupId>
-		<artifactId>[your persister artifactId</artifactId>
-		<version>[your persister ${project.version}]</version>
-	     </dependency>
-	</dependencies>
-	<configuration>			
-             <filePersistorName> [your fully qualified classname]</filePersistorName>
-	     <outputDir>[your target directory for generated code]</outputDir>
-	</configuration>
-	<executions>
-	     <execution>
-	     <goals>
-	          <goal>generate</goal>
-	     </goals>
-	     </execution>
-	</executions>
-	</plugin>
+    <plugin>
+        <groupId>com.incadencecorp.coalesce.plugins</groupId>
+        <artifactId>template2java-maven-plugin</artifactId>
+        <version>0.0.25-SNAPSHOT</version>
+        <dependencies>
+            <dependency>
+                <groupId>[your persister groupId]</groupId>
+                <artifactId>[your persister artifactId</artifactId>
+                <version>[your persister ${project.version}]</version>
+            </dependency>
+        </dependencies>
+        <configuration>			
+            <filePersistorName> [your fully qualified classname]</filePersistorName>
+            <outputDir>[your target directory for generated code]</outputDir>
+        </configuration>
+        <executions>
+            <execution>
+                <goals>
+                    <goal>generate</goal>
+                </goals>
+            </execution>
+        </executions>
+    </plugin>
  
