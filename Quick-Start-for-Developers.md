@@ -1,3 +1,5 @@
+# How to Add Coalesce to your Java Project
+
 ## Install Eclipse or another IDE for Java
 
 https://spring.io/tools/sts
