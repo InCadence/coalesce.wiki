@@ -1,0 +1,33 @@
+## Installation
+
+* Ingest: 52.222.19.251
+* Postgres: 52.222.74.184
+
+1. Build
+
+<pre>
+    cd <coalesce repo>/src/Coalesce.Bom
+    mvn clean install -DskipTests -P bundles
+</pre>
+
+2. Copy Tarball
+
+<pre>
+    scp -i ~/BDP_key.pem <coalesce repo>/src/Coalesce.Dist/coalesce-karaf-dist/target/coalesce-karaf-dist-0.0.25-SNAPSHOT.tar.gz root@<Server>:~/karaf
+</pre>
+
+3. Extract 
+
+<pre>
+    ssh -i ~/BDP_key.pem root@<Server>
+    mkdir coalesce
+    tar -xf coalesce-karaf-dist-0.0.25-SNAPSHOT.tar.gz -C coalesce/.
+</pre>
+
+4. Run
+
+<pre>
+    ./coalesce/bin/karaf/clean
+</pre>
+
+## Configuration
