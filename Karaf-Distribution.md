@@ -27,14 +27,18 @@
 4. Run
 
 <pre>
-    ./coalesce/bin/karaf clean
+    ./coalesce/bin/start clean
 </pre>
 
-or you can start it as a service
+5. Connect
 
 <pre>
-    ./coalesce/bin/start clean
     ./coalesce/bin/client
 </pre>
 
 ## Configuration
+
+### Installing as a Service
+
+### Switching Persisters
+
