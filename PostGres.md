@@ -8,3 +8,18 @@ This implementation connects to a Postgres datastore.
         <artifactId>coalesce-framework-persister-postgresql</artifactId>
         <version>...</version>
     </artifact>
+
+## Blueprint Example
+    <bean id="postgres" 
+        class="com.incadencecorp.coalesce.framework.persistance.postgres.PostGreSQLPersistorExt">
+        <property name="connectionSettings">
+            <bean class="com.incadencecorp.coalesce.framework.persistance.ServerConn">
+                <property name="database" value="coalesce" />
+                <property name="portNumber" value="5432" />
+                <property name="serverName" value="..." />
+                <property name="user" value="..." />
+                <property name="password" value="..." />
+            </bean>
+        </property>
+        <property name="schema" value="coalesce" />
+    </bean>
