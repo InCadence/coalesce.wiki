@@ -43,6 +43,8 @@
 Coming Soon
 
 ### Switching Persisters
+1. Add the persister feature as a boot feature within <karaf>/etc/org.apache.karaf.features.cfg
+1. Replace the persister bean. 
 
-Update the blueprints replacing the defined Derby persister with another implementations from [[ Persisters ]]
+The feature name and example bean XML can be obtained from [[ Persisters ]]. 
 
