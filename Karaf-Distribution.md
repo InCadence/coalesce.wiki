@@ -44,7 +44,7 @@ Coming Soon
 
 ### Switching Persisters
 1. Within <karaf>/etc/org.apache.karaf.features.cfg replace persister-derby-feature with the feature containing the desired persister or add additional features if multiple persister types are desired.
-1. Replace the persister bean. 
+1. Replace the persister bean impl. 
 1. Restart Karaf
 
 The feature name and example bean XML can be obtained from [[ Persisters ]]. 
