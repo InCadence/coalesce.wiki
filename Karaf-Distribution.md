@@ -62,13 +62,13 @@ The feature name and example bean XML can be obtained from [[ Persisters ]].
 ##### Replacement
     <bean id="persister"
         class="com.incadencecorp.coalesce.framework.persistance.accumulo.AccumuloPersistor">
-        <property name="connectionSettings">
+        <argument>
             <bean class="com.incadencecorp.coalesce.framework.persistance.ServerConn">
                 <property name="database" value="accumulodev" />
                 <property name="serverName" value="accumulodev" />
                 <property name="user" value="root" />
                 <property name="password" value="${Password}" />
             </bean>
-        </property>
+        </argument>
     </bean>
 
