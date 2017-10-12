@@ -44,5 +44,5 @@ Coming Soon
 
 ### Switching Persisters
 
-Coming Soon
+Update the blueprints replacing the defined Derby persister with another implementations from [[ Persisters ]]
 
