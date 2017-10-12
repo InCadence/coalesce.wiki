@@ -47,5 +47,28 @@ Coming Soon
 1. Replace the persister bean impl. 
 1. Restart Karaf
 
-The feature name and example bean XML can be obtained from [[ Persisters ]]. 
+The feature name and example bean XML can be obtained from [[ Persisters ]].
+
+#### Example (Switching to Accumulo)
+
+1. Open <karaf>/etc/org.apache.karaf.features.cfg
+1. Replace persister-derby-feature with persister-accumulo-feature
+1. Save and restart Karaf if it was running (Blueprints should now fail because Derby is missing)
+1. Replace persister bean in service-blueprint.xml and rest-blueprint.xml with:
+##### Original
+    <bean id="persister"
+        class="com.incadencecorp.coalesce.framework.persistance.derby.DerbyPersistor">
+    </bean>
+##### Replacement
+    <bean id="persister"
+        class="com.incadencecorp.coalesce.framework.persistance.accumulo.AccumuloPersistor">
+        <property name="connectionSettings">
+            <bean class="com.incadencecorp.coalesce.framework.persistance.ServerConn">
+                <property name="database" value="accumulodev" />
+                <property name="serverName" value="accumulodev" />
+                <property name="user" value="root" />
+                <property name="password" value="${Password}" />
+            </bean>
+        </property>
+    </bean>
 
