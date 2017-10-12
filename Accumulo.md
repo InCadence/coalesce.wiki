@@ -10,7 +10,8 @@ This implementation connects to a Accumulo datastore.
     </artifact>
 
 ## Blueprint Example
-    <bean id="accumulo" class="com.incadencecorp.coalesce.framework.persistance.accumulo.AccumuloPersistor">
+    <bean id="accumulo" 
+        class="com.incadencecorp.coalesce.framework.persistance.accumulo.AccumuloPersistor">
         <property name="connectionSettings">
             <bean class="com.incadencecorp.coalesce.framework.persistance.ServerConn">
                 <property name="database" value="coalesce" />
