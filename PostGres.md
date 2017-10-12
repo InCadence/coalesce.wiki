@@ -1,5 +1,3 @@
-# PostGres
-
 This implementation connects to a Postgres datastore.
 
 ## Artifact
