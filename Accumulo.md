@@ -8,6 +8,10 @@ This implementation connects to a Accumulo datastore.
     </artifact>
 
 ## Blueprint Example
+### Feature
+    persister-accumulo-feature
+
+### Bean
     <bean id="accumulo" 
         class="com.incadencecorp.coalesce.framework.persistance.accumulo.AccumuloPersistor">
         <property name="connectionSettings">
