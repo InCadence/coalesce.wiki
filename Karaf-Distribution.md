@@ -45,7 +45,7 @@ Coming Soon
 ### Switching Persisters
 1. Open <karaf>/etc/org.apache.karaf.features.cfg
 1. Replace persister-derby-feature with feature containing the desired persister. You can add multiple persister features to enable access to multiple data store types.
-1. Replace the persister bean impl. 
+1. Replace the persister bean impl within blueprints located in <karaf>/deploy. 
 1. Restart Karaf
 
 The feature name and example bean XML can be obtained from [[ Persisters ]].
@@ -54,7 +54,7 @@ The feature name and example bean XML can be obtained from [[ Persisters ]].
 
 1. Open <karaf>/etc/org.apache.karaf.features.cfg
 1. Replace persister-derby-feature with persister-accumulo-feature
-1. Replace persister bean in service-blueprint.xml and rest-blueprint.xml with (replacing ${password} with the actual password and modifying the settings as needed):
+1. Replace persister bean in <karaf>/service-blueprint.xml and <karaf>/rest-blueprint.xml with (replacing ${password} with the actual password and modifying the settings as needed):
 ##### Original
     <bean id="persister"
         class="com.incadencecorp.coalesce.framework.persistance.derby.DerbyPersistor">
