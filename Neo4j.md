@@ -8,6 +8,10 @@ This implementation connects to a Neo4j datastore.
     </artifact>
 
 ## Blueprint Example
+### Feature
+    persister-neo4j-feature
+
+### Bean
     <bean id="neo4j"
         class="com.incadencecorp.coalesce.framework.persistance.neo4j.Neo4jSearchPersister">
         <property name="connectionSettings">
