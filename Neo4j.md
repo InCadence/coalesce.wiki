@@ -14,6 +14,8 @@ This implementation connects to a Neo4j datastore.
             <bean class="com.incadencecorp.coalesce.framework.persistance.ServerConn">
                 <property name="serverName" value="${Server IP}" />
                 <property name="portNumber" value="7474" />
+                <property name="user" value="${Username}" />
+                <property name="password" value="${Password}" />
             </bean>
         </property>
         <property name="includeXml" value="true" />
