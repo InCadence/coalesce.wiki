@@ -3,7 +3,7 @@
 * Ingest: 52.222.19.251
 * Postgres: 52.222.74.184
 
-1. Build
+1. Build (Skip this if a tarball is provided)
 
 <pre>
     cd ${coalesce repo}/src/Coalesce.Bom
