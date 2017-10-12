@@ -1,5 +1,3 @@
-# Accumulo
-
 This implementation connects to a Accumulo datastore.
 
 ## Artifact
