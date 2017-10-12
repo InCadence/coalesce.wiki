@@ -14,9 +14,9 @@ This implementation connects to a Postgres datastore.
             <bean class="com.incadencecorp.coalesce.framework.persistance.ServerConn">
                 <property name="database" value="coalesce" />
                 <property name="portNumber" value="5432" />
-                <property name="serverName" value="..." />
-                <property name="user" value="..." />
-                <property name="password" value="..." />
+                <property name="serverName" value="${Server IP}" />
+                <property name="user" value="${Username}" />
+                <property name="password" value="${Password}" />
             </bean>
         </property>
         <property name="schema" value="coalesce" />
