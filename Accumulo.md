@@ -12,10 +12,10 @@ This implementation connects to a Accumulo datastore.
         class="com.incadencecorp.coalesce.framework.persistance.accumulo.AccumuloPersistor">
         <property name="connectionSettings">
             <bean class="com.incadencecorp.coalesce.framework.persistance.ServerConn">
-                <property name="database" value="coalesce" />
+                <property name="database" value="..." />
                 <property name="serverName" value="..." />
-                <property name="user" value="..." />
-                <property name="password" value="..." />
+                <property name="user" value="${Username}" />
+                <property name="password" value="${Password}" />
             </bean>
         </property>
     </bean>
