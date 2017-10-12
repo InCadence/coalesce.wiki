@@ -54,7 +54,7 @@ The feature name and example bean XML can be obtained from [[ Persisters ]].
 1. Open <karaf>/etc/org.apache.karaf.features.cfg
 1. Replace persister-derby-feature with persister-accumulo-feature
 1. Save and restart Karaf if it was running (Blueprints should now fail because Derby is missing)
-1. Replace persister bean in service-blueprint.xml and rest-blueprint.xml with:
+1. Replace persister bean in service-blueprint.xml and rest-blueprint.xml with (replacing ${password} with the actual password and modifying the settings as needed):
 ##### Original
     <bean id="persister"
         class="com.incadencecorp.coalesce.framework.persistance.derby.DerbyPersistor">
