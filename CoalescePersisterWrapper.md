@@ -1,5 +1,3 @@
-# CoalescePersisterWrapper 
-
 This implementation is a wrapper for the ICoalescePersistor interface allowing filters to be specified to either exclude or include entities from being saved by the specified persister. 
 
 ## Artifact
