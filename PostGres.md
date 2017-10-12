@@ -8,6 +8,11 @@ This implementation connects to a Postgres datastore.
     </artifact>
 
 ## Blueprint Example
+
+### Feature
+    persister-postgres-feature
+
+### Bean
     <bean id="postgres" 
         class="com.incadencecorp.coalesce.framework.persistance.postgres.PostGreSQLPersistorExt">
         <property name="connectionSettings">
