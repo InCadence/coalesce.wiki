@@ -7,6 +7,7 @@ This implementation connects to a Postgres datastore.
         <version>...</version>
     </artifact>
 
+## Blueprint Example
 ### Feature
     persister-derby-feature
 
