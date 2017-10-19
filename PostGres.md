@@ -8,7 +8,6 @@ This implementation connects to a Postgres datastore.
     </artifact>
 
 ## Blueprint Example
-
 ### Feature
     persister-postgres-feature
 
