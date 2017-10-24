@@ -2,6 +2,7 @@
 
 * Ingest: 52.222.19.251
 * Postgres: 52.222.74.184
+* Test VM: ec2-52-61-27-89.us-gov-west-1.compute.amazonaws.com
 
 1. Build (Skip this if a tarball is provided)
 
