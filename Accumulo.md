@@ -23,3 +23,11 @@ This implementation connects to a Accumulo datastore.
             </bean>
         </argument>
     </bean>
+
+## Useful Commands
+
+### Table Scans
+
+    accumulo shell -u <username>
+    scan -t Coalesce
+    scan -t CoalesceTemplates
