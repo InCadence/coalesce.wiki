@@ -24,7 +24,6 @@
 | GET | Retrieves Entity template | 200 | XML, JSON | JSON | 
 | PUT | Registers Entity template that has already been saved | 200 | | | 
 | POST | Saves Entity template | 200 | XML, JSON | JSON | 
-| DELETE | Deletes the template | 200 | | | 
 
     /templates/<key>/new[.<format>]
 
