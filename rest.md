@@ -25,6 +25,12 @@
 | PUT | Registers Entity template that has already been saved | 200 | | | 
 | POST | Saves Entity template | 200 | XML, JSON | JSON | 
 
+    /templates/<name>/<source>/<version>[.<format>]
+
+| Method | Action | Status Code | Formats | Default Format | 
+| --- | --- | --- | --- | --- |
+| GET | Retrieves Entity template | 200 | XML, JSON | JSON | 
+
     /templates/<key>/new[.<format>]
 
 | Method | Action | Status Code | Formats | Default Format | 
