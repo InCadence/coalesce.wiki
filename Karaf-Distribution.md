@@ -1,19 +1,21 @@
 ## Installation
 
-1. Build (Skip this if a tarball is provided)
+1. If you have not already done so, clone the GitHub Coalesce repository.
+
+2. Build (Skip this if a tarball is provided)
 
 <pre>
     cd {coalesce repo}/src/Coalesce.Bom
     mvn clean install -DskipTests -P bundles,react
 </pre>
 
-2. Copy Tarball
+3. Copy Tarball
 
 <pre>
     scp -i ~/BDP_key.pem {coalesce repo}/src/Coalesce.Dist/coalesce-karaf-dist/target/coalesce-karaf-dist-0.0.25-SNAPSHOT.tar.gz root@{Server}:~/karaf
 </pre>
 
-3. Extract 
+4. Extract 
 
 <pre>
     ssh -i ~/BDP_key.pem root@{Server}
@@ -21,13 +23,13 @@
     tar -xf coalesce-karaf-dist-0.0.25-SNAPSHOT.tar.gz -C coalesce/.
 </pre>
 
-4. Run
+5. Run
 
 <pre>
     ./coalesce/bin/start clean
 </pre>
 
-5. Connect
+6. Connect
 
 <pre>
     ./coalesce/bin/client
