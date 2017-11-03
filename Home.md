@@ -1,3 +1,7 @@
-Welcome to the coalesce wiki!
+# Welcome to the coalesce wiki!
 
-To Download and Run the Coalesce Server, see the [[Karaf Distribution]] page.
+## Table of Contents
+
+* To Download and Run the Coalesce Server, see the [[Karaf Distribution]] page.
+* To integrate Coalesce into your application, see the [[Quick Start for Developers]] page.
+
