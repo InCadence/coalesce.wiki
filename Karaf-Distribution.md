@@ -1,9 +1,3 @@
-## Servers
-
-* Ingest: 52.222.19.251
-* Postgres: 52.222.74.184
-* Test VM: ec2-52-61-27-89.us-gov-west-1.compute.amazonaws.com
-
 ## Installation
 
 1. Build (Skip this if a tarball is provided)
@@ -75,3 +69,8 @@ The feature name and example bean XML can be obtained from [[ Persisters ]].
         </argument>
     </bean>
 
+## Servers
+
+* Ingest: 52.222.19.251
+* Postgres: 52.222.74.184
+* Test VM: ec2-52-61-27-89.us-gov-west-1.compute.amazonaws.com
