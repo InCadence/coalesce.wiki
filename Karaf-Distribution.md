@@ -9,20 +9,20 @@
 1. Build (Skip this if a tarball is provided)
 
 <pre>
-    cd ${coalesce repo}/src/Coalesce.Bom
+    cd {coalesce repo}/src/Coalesce.Bom
     mvn clean install -DskipTests -P bundles,react
 </pre>
 
 2. Copy Tarball
 
 <pre>
-    scp -i ~/BDP_key.pem ${coalesce repo}/src/Coalesce.Dist/coalesce-karaf-dist/target/coalesce-karaf-dist-0.0.25-SNAPSHOT.tar.gz root@{Server}:~/karaf
+    scp -i ~/BDP_key.pem {coalesce repo}/src/Coalesce.Dist/coalesce-karaf-dist/target/coalesce-karaf-dist-0.0.25-SNAPSHOT.tar.gz root@{Server}:~/karaf
 </pre>
 
 3. Extract 
 
 <pre>
-    ssh -i ~/BDP_key.pem root@${Server}
+    ssh -i ~/BDP_key.pem root@{Server}
     mkdir coalesce
     tar -xf coalesce-karaf-dist-0.0.25-SNAPSHOT.tar.gz -C coalesce/.
 </pre>
@@ -57,7 +57,7 @@ The feature name and example bean XML can be obtained from [[ Persisters ]].
 
 1. Open {karaf}/etc/org.apache.karaf.features.cfg
 1. Replace persister-derby-feature with persister-accumulo-feature
-1. Replace persister bean in {karaf}/service-blueprint.xml and {karaf}/rest-blueprint.xml with (replacing ${password} with the actual password and modifying the settings as needed):
+1. Replace persister bean in {karaf}/service-blueprint.xml and {karaf}/rest-blueprint.xml with (replacing {password} with the actual password and modifying the settings as needed):
 ##### Original
     <bean id="persister"
         class="com.incadencecorp.coalesce.framework.persistance.derby.DerbyPersistor">
@@ -70,7 +70,7 @@ The feature name and example bean XML can be obtained from [[ Persisters ]].
                 <property name="database" value="accumulodev" />
                 <property name="serverName" value="accumulodev" />
                 <property name="user" value="root" />
-                <property name="password" value="${Password}" />
+                <property name="password" value="{Password}" />
             </bean>
         </argument>
     </bean>
