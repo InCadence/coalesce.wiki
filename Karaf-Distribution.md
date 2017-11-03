@@ -2,20 +2,26 @@
 
 1. If you have not already done so, clone the GitHub Coalesce repository.
 
-2. Build (Skip this if a tarball is provided)
+2. Install node.js and NPM 
+
+   https://nodejs.org/en/
+
+3. Build (Skip this if a tarball is provided)
 
 <pre>
+    cd {coalesce repo}/src/Coalesce.react
+    mvn clean install -DskipTests
     cd {coalesce repo}/src/Coalesce.Bom
     mvn clean install -DskipTests -P bundles,react
 </pre>
 
-3. Copy Tarball
+4. Copy Tarball
 
 <pre>
     scp -i ~/BDP_key.pem {coalesce repo}/src/Coalesce.Dist/coalesce-karaf-dist/target/coalesce-karaf-dist-0.0.25-SNAPSHOT.tar.gz root@{Server}:~/karaf
 </pre>
 
-4. Extract 
+5. Extract 
 
 <pre>
     ssh -i ~/BDP_key.pem root@{Server}
@@ -23,13 +29,13 @@
     tar -xf coalesce-karaf-dist-0.0.25-SNAPSHOT.tar.gz -C coalesce/.
 </pre>
 
-5. Run
+6. Run
 
 <pre>
     ./coalesce/bin/start clean
 </pre>
 
-6. Connect
+7. Connect
 
 <pre>
     ./coalesce/bin/client
