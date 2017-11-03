@@ -4,4 +4,5 @@
 
 * To Download and Run the Coalesce Server, see the [[Karaf Distribution]] page.
 * To integrate Coalesce into your application, see the [[Quick Start for Developers]] page.
+* To generate java source code for your Coalesce entities, see the [[Template2Java]] page. NOTE: Coalesce has a REST API and can be accessed from any language of your choice.  See the [[REST API]] page.
 
