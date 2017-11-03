@@ -1,4 +1,4 @@
-# Welcome to the coalesce wiki!
+# Welcome to the Coalesce wiki!
 
 ## Table of Contents
 
