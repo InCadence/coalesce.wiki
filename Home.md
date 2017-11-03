@@ -6,5 +6,6 @@
 * To integrate Coalesce into your application, see the [[Quick Start for Developers]] page.
 * To generate java source code for your Coalesce entities, see the [[Template2Java]] page. </br>  
   NOTE: Coalesce has a REST API and can be accessed from any language of your choice.  See the [[REST API]] page.
-* To create a Coalesce Persistor, see the [[Persistors]] page.
+* To create a Coalesce Persister, see the [[Persisters]] page.
+* To see Frequently Asked Questions, see our [[FAQ]] page.
 
