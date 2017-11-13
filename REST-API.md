@@ -48,3 +48,14 @@
 | Method | Action | Status Code | Formats | Default Format | 
 | --- | --- | --- | --- | --- |
 | GET | Returns the recordset's fields | 200 | JSON | JSON | 
+
+# Property Controller
+
+    /property/<name>
+
+| Method | Action | Status Code | Formats | Default Format | 
+| --- | --- | --- | --- | --- |
+| GET | Gets the property value | 200 | Text | Text | 
+| PUT| Sets the property value | 200 | Text | Text | 
+
+By default client side properties are stored in config/client.properties but this is configurable via the blueprint. 
