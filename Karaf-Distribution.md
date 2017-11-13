@@ -9,8 +9,6 @@
 3. Build (Skip this if a tarball is provided)
 
 <pre>
-    cd {coalesce repo}/src/Coalesce.react
-    mvn clean install -DskipTests
     cd {coalesce repo}/src/Coalesce.Bom
     mvn clean install -DskipTests -P bundles,react
 </pre>
