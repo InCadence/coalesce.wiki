@@ -81,3 +81,4 @@ The feature name and example bean XML can be obtained from [[ Persisters ]].
 * Postgres: 52.222.74.184
 * Test VM: 52.61.27.89
 * Test VM2: 52.222.70.134
+* Geo Server: bdpgeoserver.bdpdev.incadencecorp.com
