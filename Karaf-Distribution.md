@@ -16,7 +16,7 @@
 4. Copy Tarball
 
 <pre>
-    scp -i ~/BDP_key.pem ../Coalesce.Dist/coalesce-karaf-dist/target/coalesce-karaf-dist-*.tar.gz root@{Server}:~/karaf
+    scp -i ~/BDP_key.pem ../Coalesce.Dist/coalesce-karaf-dist/target/coalesce-karaf-dist-*.tar.gz root@{Server}:~/.
 </pre>
 
 5. Extract 
