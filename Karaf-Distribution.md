@@ -80,3 +80,4 @@ The feature name and example bean XML can be obtained from [[ Persisters ]].
 * Ingest: 52.222.19.251
 * Postgres: 52.222.74.184
 * Test VM: 52.61.27.89
+* Test VM2: 52.222.70.134
