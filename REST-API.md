@@ -69,13 +69,13 @@
 
 ## Configuration
 
-By default client side properties are stored in config/client.properties but this is configurable via the blueprint. 
+By default client side properties are stored in config/client.properties and you don't need to specify any properties when defining the bean. The following shows how you can override this behavior. You can switch the connector to any connector to pull settings from memory or any other implementation.
 
     <bean id="blueprintImpl" class="com.incadencecorp.coalesce.services.common.jaxrs.BlueprintControllerJaxRS">
         <property name="key" value="client.properties" />
         <property name="connector">
             <bean class="com.incadencecorp.unity.common.connectors.FilePropertyConnector" >
-                <argument value="deploy" />
+                <argument value="config" />
             </bean>
         </property>
     </bean>
