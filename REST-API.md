@@ -51,6 +51,8 @@
 
 # Property Controller
 
+## Endpoints
+
     /property
 
 | Method | Action | Status Code | Formats | Default Format | 
@@ -65,4 +67,15 @@
 | GET | Gets the property value | 200 | Text | Text | 
 | PUT| Sets the property value | 200 | Text | Text | 
 
+## Configuration
+
 By default client side properties are stored in config/client.properties but this is configurable via the blueprint. 
+
+    <bean id="blueprintImpl" class="com.incadencecorp.coalesce.services.common.jaxrs.BlueprintControllerJaxRS">
+        <property name="key" value="client.properties" />
+        <property name="connector">
+            <bean class="com.incadencecorp.unity.common.connectors.FilePropertyConnector" >
+                <argument value="deploy" />
+            </bean>
+        </property>
+    </bean>
