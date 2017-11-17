@@ -14,12 +14,12 @@
 ## Configuration
 
     <bean class="com.incadencecorp.coalesce.services.crud.service.data.jaxrs.EntityDataControllerJaxRS">
-	<argument>
-	    <bean class="com.incadencecorp.coalesce.services.crud.service.client.CrudFrameworkClientImpl">
-		<argument ref="framework" />
-   	    </bean>
+        <argument>
+            <bean class="com.incadencecorp.coalesce.services.crud.service.client.CrudFrameworkClientImpl">
+                <argument ref="framework" />
+            </bean>
         </argument>
-	<argument ref="persister" />
+        <argument ref="persister" />
     </bean>
 
 # Template Data Controller
@@ -67,11 +67,11 @@
 ## Configuration
 
     <bean class="com.incadencecorp.coalesce.services.search.service.data.jaxrs.TemplateDataControllerJaxRS">
-	<argument>
-	    <bean class="com.incadencecorp.coalesce.framework.CoalesceFramework">
-		<property name="authoritativePersistor" ref="persister" />
-	    </bean>
-	</argument>
+        <argument>
+            <bean class="com.incadencecorp.coalesce.framework.CoalesceFramework">
+                <property name="authoritativePersistor" ref="persister" />
+            </bean>
+        </argument>
     </bean>
 
 # Property Controller
