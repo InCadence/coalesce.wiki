@@ -1,5 +1,7 @@
 # Entity Data Controller
 
+## Endpoints
+
     /entity/<key>[.<format>]
 
 | Method | Action | Status Code | Formats | Default Format | 
@@ -9,7 +11,20 @@
 | POST | Updates an existing entity | 200 | XML, JSON | JSON | 
 | DELETE | Marks the entity as deleted | 200 | | | 
 
+## Configuration
+
+    <bean class="com.incadencecorp.coalesce.services.crud.service.data.jaxrs.EntityDataControllerJaxRS">
+	<argument>
+	    <bean class="com.incadencecorp.coalesce.services.crud.service.client.CrudFrameworkClientImpl">
+		<argument ref="framework" />
+   	    </bean>
+        </argument>
+	<argument ref="persister" />
+    </bean>
+
 # Template Data Controller
+
+## Endpoints
 
     /templates
 
@@ -49,6 +64,16 @@
 | --- | --- | --- | --- | --- |
 | GET | Returns the recordset's fields | 200 | JSON | JSON | 
 
+## Configuration
+
+    <bean class="com.incadencecorp.coalesce.services.search.service.data.jaxrs.TemplateDataControllerJaxRS">
+	<argument>
+	    <bean class="com.incadencecorp.coalesce.framework.CoalesceFramework">
+		<property name="authoritativePersistor" ref="persister" />
+	    </bean>
+	</argument>
+    </bean>
+
 # Property Controller
 
 ## Endpoints
@@ -71,7 +96,7 @@
 
 By default client side properties are stored in config/client.properties and you don't need to specify any properties when defining the bean. The following shows how you can override this behavior. You can switch the connector to any connector to pull settings from memory or any other implementation.
 
-    <bean id="blueprintImpl" class="com.incadencecorp.coalesce.services.common.jaxrs.BlueprintControllerJaxRS">
+    <bean class="com.incadencecorp.coalesce.services.common.jaxrs.BlueprintControllerJaxRS">
         <property name="key" value="client.properties" />
         <property name="connector">
             <bean class="com.incadencecorp.unity.common.connectors.FilePropertyConnector" >
