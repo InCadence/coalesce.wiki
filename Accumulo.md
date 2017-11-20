@@ -31,3 +31,12 @@ This implementation connects to a Accumulo datastore.
     accumulo shell -u <username>
     scan -t Coalesce
     scan -t CoalesceTemplates
+
+### List Features
+
+    ./opt/bin/geomesa get-type-names -c CoalesceSeach -i LocalDev -z LocalDeveloper -u <username> -p <password>
+
+### Drop Tables
+
+    accumulo shell -u <username> -p <password>
+    deletetable -f -p Coalesce.*
