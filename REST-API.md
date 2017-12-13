@@ -83,6 +83,7 @@
 | Method | Action | Status Code | Formats | Default Format | 
 | --- | --- | --- | --- | --- |
 | GET | Gets all the properties and their values | 200 | JSON| JSON| 
+| POST| Gets multiple (Passed in as an array) property's values | 200 | JSON| JSON| 
 | PUT| Sets multiple properties | 200 | JSON| JSON| 
 
     /property/<name>
