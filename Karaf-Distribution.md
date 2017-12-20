@@ -10,7 +10,7 @@
 
 <pre>
     cd {coalesce repo}/src/Coalesce.Bom
-    mvn clean install -DskipTests -P bundles,react
+    mvn clean install -DskipTests -P bundles,react,dist
 </pre>
 
 4. Copy Tarball
