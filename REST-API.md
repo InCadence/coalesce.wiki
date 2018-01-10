@@ -82,9 +82,9 @@
 
 | Method | Action | Status Code | Formats | Default Format | 
 | --- | --- | --- | --- | --- |
-| GET | Gets all the properties and their values | 200 | JSON| JSON| 
-| POST| Gets multiple (Passed in as an array) property's values | 200 | JSON| JSON| 
-| PUT| Sets multiple properties | 200 | JSON| JSON| 
+| GET | Gets all the properties and their values | 200 | JSON | JSON| 
+| POST| Gets multiple (Passed in as an array) property's values | 200 | JSON | JSON| 
+| PUT| Sets multiple properties | 200 | JSON | JSON| 
 
     /property/<name>
 
@@ -92,6 +92,13 @@
 | --- | --- | --- | --- | --- |
 | GET | Gets the property value | 200 | Text | Text | 
 | PUT| Sets the property value | 200 | Text | Text | 
+
+    /property/<name>.json
+
+| Method | Action | Status Code | Formats | Default Format | 
+| --- | --- | --- | --- | --- |
+| GET | Gets the json document | 200 | JSON | JSON | 
+| PUT| Saves the json document | 200 | JSON | JSON | 
 
 ## Configuration
 
