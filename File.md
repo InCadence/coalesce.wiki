@@ -16,7 +16,7 @@ This implementation uses a file system for storing entities and templates.
         class="com.incadencecorp.coalesce.framework.persistance.FilePersistorImpl">
         <property name="properties">
 	    <map>
-	        <entry key="com.incadencecorp.directory" value="db" />
+	        <entry key="com.incadencecorp.directory" value="file:///./db/" />
 	        <entry key="com.incadencecorp.subdirlen" value="2" />
 	    </map> 
         </property>
