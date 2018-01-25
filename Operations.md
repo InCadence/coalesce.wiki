@@ -25,6 +25,7 @@ This implementation copies entities from the source to the target(s).
 | Parameter | type | Default | Description | 
 | --- | --- | --- | --- |
 | com.incadencecorp.operations.window | Integer | 100 |  Determines the number of keys that can be processed by a Operation's single task. |
+| com.incadencecorp.operations.dryrun | Boolean| 100 |  If true then don't save changes to the target |
 
 ##### Example
 
