@@ -17,6 +17,41 @@ Scanners based on some criteria create CachedResultSets for [[Drivers]] to perfo
 
     </bean>
 
+## CQL Scanner
+
+This implementation looks for matches to the CQL which is either passed in as a parameter or read from the configured property loader. Setting the last CQL parameter will overrides the property loader.
+
+##### Parameters
+
+| Parameter | type | Default | Description | 
+| --- | --- | --- | --- |
+| com.incadencecorp.scanner.cql | String | 0 |  CQL String for filtering the results. |
+
+##### Example
+
+    <bean class="com.incadencecorp.coalesce.synchronizer.service.scanners.CQLScanImpl" init-method="setup">
+        <property name="name" value="Last Modified Scan" />
+        <property name="source" ref="postGres" />
+        <property name="propertyLoader">
+            <bean class="com.incadencecorp.coalesce.synchronizer.api.common.PropertyLoader">
+                <argument ref="connector" />
+                <argument value="dss-config.properties" />
+            </bean>
+        </property>
+    </bean>
+
+You can place the parameters within the property file specified by the PropertyLoader or you can pass them in directory through the properties setter. 
+
+    <bean class="com.incadencecorp.coalesce.synchronizer.service.scanners.AfterLastModifiedScanImpl" init-method="setup">
+        ...
+        <property name="properties">
+            <map>
+                <entry key="com.incadencecorp.scanners.lastscan" value="2017-07-9T12:00:00.000Z" />
+                <entry key="com.incadencecorp.scanners.cql" value="\"coalesceentity.name\"=\"unit_test\"" />
+            </map>
+        </property>
+    </bean>
+
 ## After Last Modified Scanner
 
 This implementation looks for changes after a given DateTime which is either passed in as a parameter or read from the configured property loader. Setting the last scanned parameter will overrides the property loader.
