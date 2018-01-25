@@ -10,10 +10,10 @@ This implementation executes a [Scan](Scanners) on a configurable interval and p
 
 | Parameter | type | Default | Description |
 | --- | --- | --- | --- |
-| com.incadencecorp.scanner.driver.threads | Integer | 20 |  Max number of threads to execute operations on. |
-| com.incadencecorp.scanner.driver.delay | Integer | 0 |  Delay before driver starts processing data after starting it. |
-| com.incadencecorp.scanner.driver.interval | Integer | 0 | Periodic interval in which the driver should be ran. Used by the Interval driver. |
-| com.incadencecorp.scanner.driver.intervalunits | TimeUnit | SECONDS |  Units of the interval. |
+| com.incadencecorp.driver.threads | Integer | 20 |  Max number of threads to execute operations on. |
+| com.incadencecorp.driver.delay | Integer | 0 |  Delay before driver starts processing data after starting it. |
+| com.incadencecorp.driver.interval | Integer | 0 | Periodic interval in which the driver should be ran. Used by the Interval driver. |
+| com.incadencecorp.driver.intervalunits | TimeUnit | SECONDS |  Units of the interval. |
 
 ##### Example
 
@@ -56,11 +56,11 @@ This implementation extends IntervalDriverImpl and adds a criteria requiring a p
 
 | Parameter | type | Default | Description | 
 | --- | --- | --- | --- |
-| com.incadencecorp.scanner.driver.threads | Integer | 20 |  Max number of threads to execute operations on. |
-| com.incadencecorp.scanner.driver.delay | Integer | 0 |  Delay before driver starts processing data after starting it. |
-| com.incadencecorp.scanner.driver.interval | Integer | 0 | Periodic interval in which the driver should be ran. Used by the Interval driver. |
-| com.incadencecorp.scanner.driver.intervalunits | TimeUnit | SECONDS |  Units of the interval. |
-| com.incadencecorp.scanner.driver.execute | Boolean | false |  Indicates whether the scan should be initiated. |
+| com.incadencecorp.driver.threads | Integer | 20 |  Max number of threads to execute operations on. |
+| com.incadencecorp.driver.delay | Integer | 0 |  Delay before driver starts processing data after starting it. |
+| com.incadencecorp.driver.interval | Integer | 0 | Periodic interval in which the driver should be ran. Used by the Interval driver. |
+| com.incadencecorp.driver.intervalunits | TimeUnit | SECONDS |  Units of the interval. |
+| com.incadencecorp.driver.execute | Boolean | false |  Indicates whether the scan should be initiated. |
 
 ##### Example
 
