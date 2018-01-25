@@ -46,7 +46,6 @@ You can place the parameters within the property file specified by the PropertyL
         ...
         <property name="properties">
             <map>
-                <entry key="com.incadencecorp.scanners.lastscan" value="2017-07-9T12:00:00.000Z" />
                 <entry key="com.incadencecorp.scanners.cql" value="\"coalesceentity.name\"=\"unit_test\"" />
             </map>
         </property>
