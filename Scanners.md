@@ -2,14 +2,19 @@
 
 ## Overview
 
-Scanners based on some criteria create CachedResultSets for [[Drivers]] to perform operations on.
+Scanners based on some criteria create CachedResultSets for [[Drivers]] to perform operations on. Configuration is done by setting the properties directly in the blueprint or externally using the PropertyLoader as the example below shows.
 
     <bean id="driver" class="com.incadencecorp.coalesce.synchronizer.service.drivers.IntervalDriverImpl" init-method="setup" >
         <property name="scan">
             <bean class="com.incadencecorp.coalesce.synchronizer.service.scanners.AfterLastModifiedScanImpl" init-method="setup">
-
-                ...
-
+                <property name="name" value="myScanner" />
+                <property name="source" ref="persister" />
+                <property name="propertyLoader">
+                    <bean class="com.incadencecorp.coalesce.synchronizer.api.common.PropertyLoader">
+                        <argument ref="connector" />
+                        <argument value="scanner.properties" />
+                    </bean>
+                </property>
             </bean>
         </property>
    
@@ -29,21 +34,9 @@ This implementation looks for matches to the CQL which is either passed in as a 
 
 ##### Example
 
-    <bean class="com.incadencecorp.coalesce.synchronizer.service.scanners.CQLScanImpl" init-method="setup">
-        <property name="name" value="Last Modified Scan" />
-        <property name="source" ref="postGres" />
-        <property name="propertyLoader">
-            <bean class="com.incadencecorp.coalesce.synchronizer.api.common.PropertyLoader">
-                <argument ref="connector" />
-                <argument value="dss-config.properties" />
-            </bean>
-        </property>
-    </bean>
-
-You can place the parameters within the property file specified by the PropertyLoader or you can pass them in directory through the properties setter. 
-
     <bean class="com.incadencecorp.coalesce.synchronizer.service.scanners.AfterLastModifiedScanImpl" init-method="setup">
-        ...
+        <property name="name" value="CQL Scan" />
+        <property name="source" ref="persister" />
         <property name="properties">
             <map>
                 <entry key="com.incadencecorp.scanners.cql" value="&quot;coalesceentity.name&quot; = 'unit_test'" />
@@ -62,26 +55,14 @@ After a successful scan it records the start time of that scan and sequential sc
 | Parameter | type | Default | Description | 
 | --- | --- | --- | --- |
 | com.incadencecorp.scanner.lastscan | DateTime | null |  Last time the scan successfully completed. |
+| com.incadencecorp.scanner.cql | String | null |  CQL String for filtering the results. |
 | com.incadencecorp.scanner.days | Integer | 0 |  Number of days since the last scan to confine the scanner to a time period. 0 = infinite. |
-| com.incadencecorp.scanner.cql | String | 0 |  CQL String for filtering the results. |
 
 ##### Example
 
     <bean class="com.incadencecorp.coalesce.synchronizer.service.scanners.AfterLastModifiedScanImpl" init-method="setup">
         <property name="name" value="Last Modified Scan" />
-        <property name="source" ref="postGres" />
-        <property name="propertyLoader">
-            <bean class="com.incadencecorp.coalesce.synchronizer.api.common.PropertyLoader">
-                <argument ref="connector" />
-                <argument value="dss-config.properties" />
-            </bean>
-        </property>
-    </bean>
-
-You can place the parameters within the property file specified by the PropertyLoader or you can pass them in directory through the properties setter. 
-
-    <bean class="com.incadencecorp.coalesce.synchronizer.service.scanners.AfterLastModifiedScanImpl" init-method="setup">
-        ...
+        <property name="source" ref="persister" />
         <property name="properties">
             <map>
                 <entry key="com.incadencecorp.scanners.lastscan" value="2017-07-9T12:00:00.000Z" />
@@ -101,26 +82,14 @@ After a successful scan it records the start time of that scan and sequential sc
 | Parameter | type | Default | Description | 
 | --- | --- | --- | --- |
 | com.incadencecorp.scanner.lastscan | DateTime | null |  Last time the scan successfully completed. |
-| com.incadencecorp.scanner.cql | String | 0 |  CQL String for filtering the results. |
-| com.incadencecorp.scanner.max| Intger | 0 |  Max results / scan. |
+| com.incadencecorp.scanner.cql | String | null |  CQL String for filtering the results. |
+| com.incadencecorp.scanner.max| Intger | 0 |  Max results / scan. Last scan date will be based off the results. |
 
 ##### Example
 
-    <bean class="com.incadencecorp.coalesce.synchronizer.service.scanners.AfterLastModifiedScanImpl2" init-method="setup">
-        <property name="name" value="Last Modified Scan" />
-        <property name="source" ref="postGres" />
-        <property name="propertyLoader">
-            <bean class="com.incadencecorp.coalesce.synchronizer.api.common.PropertyLoader">
-                <argument ref="connector" />
-                <argument value="dss-config.properties" />
-            </bean>
-        </property>
-    </bean>
-
-You can place the parameters within the property file specified by the PropertyLoader or you can pass them in directory through the properties setter. 
-
     <bean class="com.incadencecorp.coalesce.synchronizer.service.scanners.AfterLastModifiedScanImpl" init-method="setup">
-        ...
+        <property name="name" value="Last Modified Scan" />
+        <property name="source" ref="persister" />
         <property name="properties">
             <map>
                 <entry key="com.incadencecorp.scanners.lastscan" value="2017-07-9T12:00:00.000Z" />
