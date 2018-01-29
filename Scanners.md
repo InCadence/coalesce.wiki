@@ -46,7 +46,7 @@ You can place the parameters within the property file specified by the PropertyL
         ...
         <property name="properties">
             <map>
-                <entry key="com.incadencecorp.scanners.cql" value="\"coalesceentity.name\"=\"unit_test\"" />
+                <entry key="com.incadencecorp.scanners.cql" value="&quot;coalesceentity.name&quot; = 'unit_test'" />
             </map>
         </property>
     </bean>
