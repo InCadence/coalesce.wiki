@@ -31,7 +31,7 @@ This implementation looks for matches to the CQL which is either passed in as a 
 | Parameter | type | Default | Description | 
 | --- | --- | --- | --- |
 | com.incadencecorp.scanner.cql | String | 0 |  CQL String for filtering the results. |
-| com.incadencecorp.scanner.max| Integer | 0 |  Max results / scan.. |
+| com.incadencecorp.scanner.max| Integer | 0 |  Max results / scan. |
 
 ##### Example
 
