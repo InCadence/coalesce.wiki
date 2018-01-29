@@ -31,6 +31,7 @@ This implementation looks for matches to the CQL which is either passed in as a 
 | Parameter | type | Default | Description | 
 | --- | --- | --- | --- |
 | com.incadencecorp.scanner.cql | String | 0 |  CQL String for filtering the results. |
+| com.incadencecorp.scanner.max| Integer | 0 |  Max results / scan.. |
 
 ##### Example
 
@@ -83,7 +84,7 @@ After a successful scan it records the start time of that scan and sequential sc
 | --- | --- | --- | --- |
 | com.incadencecorp.scanner.cql | String | null |  CQL String for filtering the results. |
 | com.incadencecorp.scanner.lastscan | DateTime | null |  Last time the scan successfully completed. |
-| com.incadencecorp.scanner.max| Intger | 0 |  Max results / scan. Last scan date will be based off the results. |
+| com.incadencecorp.scanner.max| Integer | 0 |  Max results / scan. Last scan date will be based off the results. |
 
 ##### Example
 
