@@ -74,6 +74,10 @@ The feature name and example bean XML can be obtained from [[ Persisters ]].
             </bean>
         </argument>
     </bean>
+### Add m2 Repository (For Development)
+
+1. Open etc/org.ops4j.pax.url.mvn.cfg
+1. Add  ~/.m2/repository to localRepository or defaultRepositories 
 
 ## Servers
 
