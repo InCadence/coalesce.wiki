@@ -1,4 +1,4 @@
-This implementation connects to a Postgres datastore.
+This implementation connects to the [[ REST API ]].
 
 ## Artifact
     <artifact>
