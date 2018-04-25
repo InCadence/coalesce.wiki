@@ -20,6 +20,8 @@ Persisters that implement this API have basic capability to store and retrieve e
 
 [[ ElasticSearch ]]
 
+[[ REST ]]
+
 ## Search API (ICoalesceSearchPersister)
 
 Persisters that implement this API have the capability to execute queries and return result sets. Typically this also means they will be able to handle registering templates which creates unique features that the queries execute against. 
