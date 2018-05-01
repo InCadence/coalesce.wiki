@@ -12,8 +12,20 @@ This implementation connects to a Postgres datastore.
     persister-elasticsearch-feature
 
 ### Bean
-    <bean id="persister" 
-        class="com.incadencecorp.coalesce.framework.persistance.elasticsaearch.ElasticSearchPersistor">
+
+    <bean id="persister" class="com.incadencecorp.coalesce.framework.persistance.elasticsearch.ElasticSearchPersistor">
+        <argument>
+            <map>
+                <entry key="elastic.isAuthoritative" value="true"/>
+                <entry key="elastic.clustername" value="elasticsearch"/>
+                <entry key="elastic.hosts" value="localhost:9300"/>
+                <entry key="ssl.enabled" value="false"/>
+                <entry key="ssl.keystore" value=""/>
+                <entry key="ssl.keystore.password" value=""/>
+                <entry key="ssl.truststore" value=""/>
+                <entry key="ssl.truststore.password" value=""/>
+            </map>
+        </argument>
     </bean>
 
 ## Docker
