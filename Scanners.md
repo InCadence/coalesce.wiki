@@ -88,7 +88,7 @@ After a successful scan it records the start time of that scan and sequential sc
 
 ##### Example
 
-    <bean class="com.incadencecorp.coalesce.synchronizer.service.scanners.AfterLastModifiedScanImpl" init-method="setup">
+    <bean class="com.incadencecorp.coalesce.synchronizer.service.scanners.AfterLastModifiedScanImpl2" init-method="setup">
         <property name="name" value="Last Modified Scan" />
         <property name="source" ref="persister" />
         <property name="properties">
