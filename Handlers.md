@@ -36,10 +36,10 @@ This implementation creates a file with the name as the entity's key that caused
 
 <pre-formatted>
 
-    <bean class="com.incadencecorp.coalesce.synchronizer.service.handlers.FileHandlerImpl">
-        <property name="parameters" > 
+    <bean class="com.incadencecorp.coalesce.handlers.FileExceptionHandlerImpl">
+        <property name="properties" > 
             <map>
-                <entry key="com.incadencecorp.directory" value="/home/evans_home/n78554/fsd-workspace/karaf/instances/DSS-Synchronizer/errors" />
+                <entry key="com.incadencecorp.directory" value="sync" />
                 <entry key="com.incadencecorp.subdirlen" value="2" />
             </map> 
         </property>
