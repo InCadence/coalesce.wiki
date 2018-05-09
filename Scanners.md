@@ -119,9 +119,9 @@ This implementation checks a directory for files that have been created where th
 
     <bean class="com.incadencecorp.coalesce.synchronizer.service.scanners.FileScanImpl" init-method="setup">
         <property name="name" value="File Scan" />
-        <property name="parameters">
+        <property name="properties">
             <map>
-                <entry key="com.incadencecorp.directory" value="/home/evans_home/n78554/fsd-workspace/karaf/instances/DSS-Synchronizer/errors" />
+                <entry key="com.incadencecorp.directory" value="sync" />
             </map>
         </property>
     </bean>
