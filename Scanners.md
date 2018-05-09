@@ -45,7 +45,7 @@ This implementation looks for matches to the CQL which is either passed in as a 
         </property>
     </bean>
 
-## After Last Modified Scanner
+## After Last Modified Scanner (Deprecated)
 
 This implementation looks for changes after a given DateTime which is either passed in as a parameter or read from the configured property loader. Setting the last scanned parameter will overrides the property loader.
  
