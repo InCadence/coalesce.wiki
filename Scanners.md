@@ -57,7 +57,7 @@ After a successful scan it records the start time of that scan and sequential sc
 | --- | --- | --- | --- |
 | com.incadencecorp.scanner.cql | String | null |  CQL String for filtering the results. |
 | com.incadencecorp.scanner.lastscan | DateTime | null |  Last time the scan successfully completed. |
-| com.incadencecorp.scanner.days | Integer | 0 |  Number of days since the last scan to confine the scanner to a time period. 0 = infinite. |
+| com.incadencecorp.scanner.days | Integer | 0 |  Number of days since the last scan to confine the scanner to a duration. 0 = infinite. |
 
 ##### Example
 
@@ -66,6 +66,7 @@ After a successful scan it records the start time of that scan and sequential sc
         <property name="source" ref="persister" />
         <property name="properties">
             <map>
+                <entry key="com.incadencecorp.scanners.cql" value="&quot;coalesceentity.name&quot; = 'unit_test'" />
                 <entry key="com.incadencecorp.scanners.lastscan" value="2017-07-9T12:00:00.000Z" />
                 <entry key="com.incadencecorp.scanners.days" value="10" />
             </map>
@@ -84,7 +85,9 @@ After a successful scan it records the start time of that scan and sequential sc
 | --- | --- | --- | --- |
 | com.incadencecorp.scanner.cql | String | null |  CQL String for filtering the results. |
 | com.incadencecorp.scanner.lastscan | DateTime | null |  Last time the scan successfully completed. |
-| com.incadencecorp.scanner.max| Integer | 0 |  Max results / scan. Last scan date will be based off the results. |
+| com.incadencecorp.scanner.days | Integer | 0 | Number of days since the last scan to confine the scanner to a duration. 0 = use after filter instead of duration. |
+| com.incadencecorp.scanner.max| Integer | 200 | Max results / scan. Last scan date will be based off the results. |
+| com.incadencecorp.scanner.pattern | String | null | Format of the last modified timestamp being read from the database. (ex: Derby = yyyy-MM-dd HH:mm:ss.S, Accumulo = EEE MMM dd HH:mm:ss 'GMT' yyyy) |
 
 ##### Example
 
@@ -93,8 +96,11 @@ After a successful scan it records the start time of that scan and sequential sc
         <property name="source" ref="persister" />
         <property name="properties">
             <map>
-                <entry key="com.incadencecorp.scanners.lastscan" value="2017-07-9T12:00:00.000Z" />
-                <entry key="com.incadencecorp.scanners.max" value="200" />
+                <entry key="com.incadencecorp.scanners.cql" value="&quot;coalesceentity.name&quot; = 'unit_test'" />
+                <entry key="com.incadencecorp.scanners.lastscan" value="2017-11-01T20:20:32.111+00:00" />
+                <entry key="com.incadencecorp.scanners.days" value="1" />
+                <entry key="com.incadencecorp.scanners.max" value="50" />
+                <entry key="com.incadencecorp.scanners.pattern" value="EEE MMM dd HH:mm:ss 'GMT' yyyy" />
             </map>
         </property>
     </bean>
