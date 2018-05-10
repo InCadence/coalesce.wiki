@@ -57,7 +57,7 @@ After a successful scan it records the start time of that scan and sequential sc
 | --- | --- | --- | --- |
 | com.incadencecorp.scanner.cql | String | null |  CQL String for filtering the results. |
 | com.incadencecorp.scanner.lastscan | DateTime | null |  Last time the scan successfully completed. |
-| com.incadencecorp.scanner.days | Integer | 0 |  Number of days since the last scan to confine the scanner to a duration. 0 = infinite. |
+| com.incadencecorp.scanner.window | Integer | 0 |  Number of days since the last scan to confine the scanner to a duration. 0 = infinite. |
 
 ##### Example
 
@@ -85,7 +85,8 @@ After a successful scan it records the start time of that scan and sequential sc
 | --- | --- | --- | --- |
 | com.incadencecorp.scanner.cql | String | null |  CQL String for filtering the results. |
 | com.incadencecorp.scanner.lastscan | DateTime | null |  Last time the scan successfully completed. |
-| com.incadencecorp.scanner.days | Integer | 0 | Number of days since the last scan to confine the scanner to a duration. 0 = use after filter instead of duration. |
+| com.incadencecorp.scanner.window | Integer | 0 | Number of X since the last scan to confine the scanner to a duration. 0 = use after filter instead of duration. |
+| com.incadencecorp.scanner.window.units | TimeUnit | DAYS | Units of the specified window parameter |
 | com.incadencecorp.scanner.max| Integer | 200 | Max results / scan. Last scan date will be based off the results. |
 | com.incadencecorp.scanner.pattern | String | null | Format of the last modified timestamp being read from the database. (ex: Derby = yyyy-MM-dd HH:mm:ss.S, Accumulo = EEE MMM dd HH:mm:ss 'GMT' yyyy) |
 
