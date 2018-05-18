@@ -48,3 +48,14 @@ https://hub.docker.com/_/elasticsearch/
 
     http://localhost:5601/app/kibana
     curl 'http://localhost:9200/?pretty'
+
+### Commands
+
+List Indexes
+
+    curl -X GET "localhost:9200/_cat/indices?v"
+
+Delete Coalesce Indexes
+
+    curl -X DELETE "localhost:9200/coalesce*"
+    
