@@ -6,17 +6,15 @@ https://spring.io/tools/sts
 
 ## Obtain the Coalesce Binaries
   
-##### Access to InCadence Nexus
+##### Nexus
 
-Update settings.xml within your .m2 by adding the repository information:
+Add the following repositories:
 
-    Example to be written
+    http://incadencenexus.incadencecorp.com:8081/nexus/content/repositories/releases
+    http://incadencenexus.incadencecorp.com:8081/nexus/content/repositories/snapshots
+    http://incadencenexus.incadencecorp.com:8081/nexus/content/repositories/thirdparty/
 
-And enter your credetntials
-
-    Example to be written
-
-##### No Access to InCadence Nexus
+##### No Access to Nexus
 
 Obtain the Coalesce tar ball (or compile the source code) and either extract to your local .m2 or import it into a local repository such as Nexus or Artifactory. 
 
