@@ -4,9 +4,29 @@
 
 https://spring.io/tools/sts
 
+While extracting spring tools, the extraction may fail due to the path name being too long.  The default target folder is very long so it may be necessary to play around with and reduce the length or location of the extraction.
+
+http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html 
+
+Bear in mind, Spring tools expects 32bit JDK.
+
+Update JAVA_HOME user variable with JDK location and Path environmental variable with JRE location.
+
 ## Obtain the Coalesce Binaries
   
 ##### Nexus
+
+Create Nexus account.
+
+Install the apache maven binary file.
+
+https://maven.apache.org/download.cgi
+
+If in Windows environment, make sure to update the Path environmental variable to include a path to the apache maven binary.
+
+From InCadence Coalesce code page, click clone or download button.  Copy URL and on command line/bash, run git clone command with copied url as parameter.
+
+Some changes may need to be made in the .m2/settings.xml regarding nexus server logins.
 
 Add the following repositories:
 
