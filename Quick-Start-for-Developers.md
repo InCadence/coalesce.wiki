@@ -38,6 +38,12 @@ Add the following repositories:
 
 Obtain the Coalesce tar ball (or compile the source code) and either extract to your local .m2 or import it into a local repository such as Nexus or Artifactory. 
 
+## Test Compile of Coalesce
+
+In cloned repo directory, cd to Coalesce.Bom directory and run mvn clean install -DskipTests.
+
+While compiling, the compile can fail due to the Java Heap being out of memory.  It may be necessary to increase heap size via MAVEN_OPTS environmental variables.
+
 ## Create New Maven Project
 
 http://www.tech-recipes.com/rx/39279/create-a-new-maven-project-in-eclipse/
