@@ -26,7 +26,7 @@ If this is the first time compiling, it may fail on the dist profile.  Cd to coa
 <pre>
     ssh -i ~/BDP_key.pem root@{Server}
     mkdir coalesce
-    tar -xf coalesce-karaf-dist-0.0.25-SNAPSHOT.tar.gz -C coalesce/.
+    tar -xf coalesce-karaf-dist-0.0.27-SNAPSHOT.tar.gz -C coalesce/.
 </pre>
 
 6. Run
