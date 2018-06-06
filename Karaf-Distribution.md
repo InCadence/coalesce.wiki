@@ -13,6 +13,8 @@
     mvn clean install -DskipTests -P bundles,react,dist
 </pre>
 
+If this first time compiling, it may fail on the dist profile.  Cd to coalesce/src/Coalesce.Dist and compile in that directory.  Subsequent compiles will be fine.
+
 4. Copy Tarball
 
 <pre>
