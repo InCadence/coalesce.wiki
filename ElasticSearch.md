@@ -19,7 +19,10 @@ This implementation connects to a Postgres datastore.
                 <entry key="elastic.isAuthoritative" value="true"/>
                 <entry key="elastic.clustername" value="elasticsearch"/>
                 <entry key="elastic.hosts" value="localhost:9300"/>
+                <entry key="elastic.http.host" value="localhost"/>
+                <entry key="elastic.http.port" value="9200"/>
                 <entry key="ssl.enabled" value="false"/>
+                <entry key="ssl.reject_unauthorized" value="true"/>
             </map>
         </argument>
     </bean>
@@ -32,6 +35,12 @@ The keystore and truststore locations need to be set in etc/system.properties fo
     javax.net.ssl.trustStore=etc/pki/truststore.jks
     javax.net.ssl.trustStorePassword=
 
+For running outside of Karaf you also have the following properties available which will override the above system properties. (Does not work inside Karaf)
+
+    <entry key="ssl.keystore" value="etc/pki/keystore.jks"/>
+    <entry key="ssl.keystore.password" value=""/>
+    <entry key="ssl.truststore" value="etc/pki/truststore.jks"/>
+    <entry key="ssl.truststore.password" value=""/>
 
 ## Docker
 
