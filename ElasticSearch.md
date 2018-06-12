@@ -20,13 +20,18 @@ This implementation connects to a Postgres datastore.
                 <entry key="elastic.clustername" value="elasticsearch"/>
                 <entry key="elastic.hosts" value="localhost:9300"/>
                 <entry key="ssl.enabled" value="false"/>
-                <entry key="ssl.keystore" value=""/>
-                <entry key="ssl.keystore.password" value=""/>
-                <entry key="ssl.truststore" value=""/>
-                <entry key="ssl.truststore.password" value=""/>
             </map>
         </argument>
     </bean>
+
+The keystore and truststore locations need to be set in etc/system.properties for SSL support. 
+
+    javax.net.ssl.keyStore=etc/pki/keystore.jks
+    javax.net.ssl.keyStorePassword=
+
+    javax.net.ssl.trustStore=etc/pki/truststore.jks
+    javax.net.ssl.trustStorePassword=
+
 
 ## Docker
 
