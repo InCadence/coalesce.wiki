@@ -1,3 +1,7 @@
+All of these endpoints are hosted behind the server bean which defaults to the following path. 
+
+    /cxf/data
+
 # Entity Data Controller
 
 ## Endpoints
