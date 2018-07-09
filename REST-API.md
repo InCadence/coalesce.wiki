@@ -118,8 +118,8 @@ By default client side properties are stored in config/client.properties and you
     </bean>
 
 # Search Operators
-## Endpoints
 
+## Endpoints
 All requests for a search can be made to this endpoint
 
 > /search/cxf/data
@@ -128,28 +128,28 @@ All requests for a search can be made to this endpoint
 |--------|--------|-------------|---------|----------------|
 | POST | Sends data containing request to the server | 200 | XML, JSON | JSON |
 
-## Configuration
+## Data Configuration
 
-{
-    "pageSize":200,
-    "pageNumber":1,
-    "propertyNames":[
-        "CoalesceEntity.name"
-    ],
-    "group":{
-        "operator":"AND",
-        "criteria":[
-            {
-                "key":0,
-                "recordset":"CoalesceEntity",
-                "field":"name",
-                "operator":"EqualTo",
-                "value":"",
-                "matchCase":false
-            }
-        ]
+    {
+        "pageSize":200,
+        "pageNumber":1,
+        "propertyNames":[
+            "CoalesceEntity.name"
+        ],
+        "group":{
+            "operator":"AND",
+            "criteria":[
+                {
+                    "key":0,
+                    "recordset":"CoalesceEntity",
+                    "field":"name",
+                    "operator":"EqualTo",
+                    "value":"",
+                    "matchCase":false
+                }
+            ]
+        }
     }
-}
 
 ***
 
