@@ -131,4 +131,5 @@ By default client side properties are stored in config/client.properties and you
 | PropertyIsLessThan | Checks if first sub-expression is less than the second | String |
 
 For a more complete list, code is at: geotools/modules/library/opengis/src/main/java/org/opengis/filter/FilterFactory.java
+
 Or URL: https://github.com/geotools/geotools/blob/master/modules/library/opengis/src/main/java/org/opengis/filter/FilterFactory.java
