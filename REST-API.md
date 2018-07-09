@@ -122,7 +122,7 @@ By default client side properties are stored in config/client.properties and you
 ## Endpoints
 All requests for a search can be made to this endpoint
 
-> /search/cxf/data
+    /search/cxf/data/complex
 
 | Method | Action | Status Code | Formats | Default Format | 
 |--------|--------|-------------|---------|----------------|
