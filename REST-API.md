@@ -125,7 +125,7 @@ By default client side properties are stored in config/client.properties and you
 | NOT | Reverses the logical value | All |
 | PropertyName | Retrieves the value of a feature property | String |
 | PropertyIsLike | Finds a similar property | String |
-| PropertyIsBetween | Checks in a certain range | |
+| PropertyIsBetween | Checks in a certain range | String |
 | PropertyIsEqualTo | Checks to see if first sub-expression is the same as the next one | All |
 | PropertyIsGreaterThan | Checks if first sub-expression is greater than the second | String |
 | PropertyIsLessThan | Checks if first sub-expression is less than the second | String |
