@@ -129,3 +129,6 @@ By default client side properties are stored in config/client.properties and you
 | PropertyIsEqualTo | Checks to see if first sub-expression is the same as the next one | All |
 | PropertyIsGreaterThan | Checks if first sub-expression is greater than the second | String |
 | PropertyIsLessThan | Checks if first sub-expression is less than the second | String |
+
+For a more complete list, code is at: geotools/modules/library/opengis/src/main/java/org/opengis/filter/FilterFactory.java
+Or URL: https://github.com/geotools/geotools/blob/master/modules/library/opengis/src/main/java/org/opengis/filter/FilterFactory.java
