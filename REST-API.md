@@ -117,7 +117,43 @@ By default client side properties are stored in config/client.properties and you
         </property>
     </bean>
 
-## Search OPERATORS
+# Search Operators
+## Endpoints
+
+All requests for a search can be made to this endpoint
+
+> /search/cxf/data
+
+| Method | Action | Status Code | Formats | Default Format | 
+|--------|--------|-------------|---------|----------------|
+| POST | Sends data containing request to the server | 200 | XML, JSON | JSON |
+
+## Configuration
+
+{
+    "pageSize":200,
+    "pageNumber":1,
+    "propertyNames":[
+        "CoalesceEntity.name"
+    ],
+    "group":{
+        "operator":"AND",
+        "criteria":[
+            {
+                "key":0,
+                "recordset":"CoalesceEntity",
+                "field":"name",
+                "operator":"EqualTo",
+                "value":"",
+                "matchCase":false
+            }
+        ]
+    }
+}
+
+***
+
+
 | Type | Function | Input Type |
 |------|----------|------------|
 | AND | Finds equal results in separate queries | All |  
@@ -130,6 +166,4 @@ By default client side properties are stored in config/client.properties and you
 | PropertyIsGreaterThan | Checks if first sub-expression is greater than the second | String |
 | PropertyIsLessThan | Checks if first sub-expression is less than the second | String |
 
-For a more complete list, code is at: geotools/modules/library/opengis/src/main/java/org/opengis/filter/FilterFactory.java
-
-Or URL: https://github.com/geotools/geotools/blob/master/modules/library/opengis/src/main/java/org/opengis/filter/FilterFactory.java
+URL: https://github.com/geotools/geotools/blob/master/modules/library/opengis/src/main/java/org/opengis/filter/FilterFactory.java
