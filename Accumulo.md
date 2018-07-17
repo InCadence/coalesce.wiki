@@ -41,6 +41,10 @@ This implementation connects to a Accumulo datastore.
 
     /opt/geomesa/bin/geomesa get-type-names -c CoalesceSearch -i LocalDev -z LocalDeveloper -u <username> -p <password>
 
+### Remove Schema
+
+    /opt/geomesa/bin/geomesa remove-schema -f query -c CoalesceSearch -i LocalDev -z LocalDeveloper -u <username> -p <password>
+
 ### Drop Tables
 
     accumulo shell -u <username> -p '<password>'
