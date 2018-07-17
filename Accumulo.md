@@ -39,7 +39,7 @@ This implementation connects to a Accumulo datastore.
 
 ### List Features
 
-    /opt/geomesa/bin/geomesa get-type-names -c CoalesceSeach -i LocalDev -z LocalDeveloper -u <username> -p <password>
+    /opt/geomesa/bin/geomesa get-type-names -c CoalesceSearch -i LocalDev -z LocalDeveloper -u <username> -p <password>
 
 ### Drop Tables
 
