@@ -3,9 +3,11 @@
 ## Coalesce For Docker 
 
 Pull coalesce image from nexus server and build container
+
 docker run --name coalesce -p 127.0.0.1:8181:8181 -p 127.0.0.1:8101:8101 coalesce-karaf
 
 Boot docker image using local m2 repository 
+
 docker run -v ~/.m2/repository:/opt/karaf/system -p 127.0.0.1:8181:8181 -p 127.0.0.1:8101:8101 coalesce-karaf
 
 ## Install Eclipse or another IDE for Java
