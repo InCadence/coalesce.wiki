@@ -4,7 +4,7 @@
 
 To build coalesce karaf server, use the following commands to pull and run image
 
-For nexus servers not using HTTPS: configure docker for insecure registry.
+If your nexus server does not use HTTPS you will have to add an insecure registry to your docker daemon
 
 Open docker preferences, navigate to daemon settings, and add insecure registry as nexusIP:port. To verify configuration run 
 
