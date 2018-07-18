@@ -7,7 +7,8 @@ To build coalesce karaf server, use the following commands to pull and run image
 Pull coalesce image from nexus server and build container
 
     docker run --name coalesce -p 127.0.0.1:8181:8181 -p 127.0.0.1:8101:8101 nexusIP:port/coalesce
-
+Example
+    docker run --name coalesce -p 127.0.0.1:8181:8181 -p 127.0.0.1:8101:8101 192.168.11.86:8082/coalesce
 Boot docker image using local maven repository for maven testing
 
     docker run -v ~/.m2/repository:/opt/karaf/system -p 127.0.0.1:8181:8181 -p 127.0.0.1:8101:8101 nexusIP:port/coalesce
