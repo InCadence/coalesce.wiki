@@ -141,7 +141,7 @@ All requests for a search can be made to this endpoint
             "criteria":[
                 {
                     "key":0,
-                    "recordset":"CoalesceEntity",
+                    "recordset":"coalesceentity",
                     "field":"name",
                     "operator":"EqualTo",
                     "value":"",
@@ -155,15 +155,17 @@ All requests for a search can be made to this endpoint
 
 ## Complex Search Functions
 
-| Type | Function | Input Type |
-|------|----------|------------|
-| AND | Finds equal results in separate queries | All |  
-| OR | Finds values that are similar in either query | All |
-| PropertyName | Retrieves the value of a feature property | String |
-| PropertyIsLike | Finds a similar property | String |
-| PropertyIsBetween | Checks in a certain range | String |
-| PropertyIsEqualTo | Checks to see if first sub-expression is the same as the next one | All |
-| PropertyIsGreaterThan | Checks if first sub-expression is greater than the second | String |
-| PropertyIsLessThan | Checks if first sub-expression is less than the second | String |
+| Operators | Function | 
+|------|------|
+|Group Operators| | 
+| AND | Finds equal results in separate queries | 
+| OR | Finds values that are similar in either query | 
+|Criteria Operators| | 
+| Like | Finds a similar property | 
+| Between | Checks in a certain range between two values, specified a space in the string | 
+| EqualTo | Finds an identical value | 
+| NotEqualTo | Finds values not equal to the one specified |
+| GreaterThan | Checks if first sub-expression is greater than the second | 
+| LessThan | Checks if first sub-expression is less than the second | 
 
 URL for all OGC types: https://github.com/geotools/geotools/blob/master/modules/library/opengis/src/main/java/org/opengis/filter/FilterFactory.java
