@@ -176,4 +176,4 @@ All requests for a search can be made to this endpoint
 | GreaterThan | Checks if first sub-expression is greater than the second | 
 | LessThan | Checks if first sub-expression is less than the second | 
 
-URL for all OGC types: https://github.com/geotools/geotools/blob/master/modules/library/opengis/src/main/java/org/opengis/filter/FilterFactory.java
+URL for all OGC types: http://docs.geotools.org/latest/javadocs/org/opengis/filter/FilterFactory2.html
