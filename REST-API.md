@@ -142,6 +142,14 @@ All requests for a search can be made to this endpoint
                 {
                     "key":0,
                     "recordset":"coalesceentity",
+                    "field":"objectkey",
+                    "operator":"EqualTo",
+                    "value":"",
+                    "matchCase":false
+                },
+                {
+                    "key":0,
+                    "recordset":"coalesceentity",
                     "field":"name",
                     "operator":"EqualTo",
                     "value":"",
