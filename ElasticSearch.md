@@ -18,8 +18,8 @@ This implementation connects to a Postgres datastore.
             <map>
                 <entry key="elastic.isAuthoritative" value="true"/>
                 <entry key="elastic.clustername" value="elasticsearch"/>
-                <entry key="elastic.hosts" value="localhost:9300"/>
-                <entry key="elastic.http.host" value="localhost"/>
+                <entry key="elastic.hosts" value="elasticsearch5:9300"/>
+                <entry key="elastic.http.host" value="elasticsearch5"/>
                 <entry key="elastic.http.port" value="9200"/>
                 <entry key="ssl.enabled" value="false"/>
                 <entry key="ssl.reject_unauthorized" value="true"/>
