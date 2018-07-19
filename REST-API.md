@@ -167,13 +167,13 @@ All requests for a search can be made to this endpoint
 |------|------|
 |Group Operators| | 
 | AND | Finds equal results in separate queries | 
-| OR | Finds values that are similar in either query | 
+| OR | Finds values that are in either query | 
 |Criteria Operators| | 
 | Like | Finds a similar property | 
-| Between | Checks in a certain range between two values, specified a space in the string | 
+| Between | Checks in a certain range between two values, specified/separated by a space in the string | 
 | EqualTo | Finds an identical value | 
 | NotEqualTo | Finds values not equal to the one specified |
-| GreaterThan | Checks if first sub-expression is greater than the second | 
-| LessThan | Checks if first sub-expression is less than the second | 
+| GreaterThan | Checks if first sub-expression is greater than the second, separated by a space | 
+| LessThan | Checks if first sub-expression is less than the second, separated by a space | 
 
 URL for all OGC types: http://docs.geotools.org/latest/javadocs/org/opengis/filter/FilterFactory2.html
