@@ -21,6 +21,7 @@ This implementation connects to a Postgres datastore.
                 <entry key="elastic.hosts" value="localhost:9300"/>
                 <entry key="elastic.http.host" value="localhost"/>
                 <entry key="elastic.http.port" value="9200"/>
+                <entry key="elastic.datastore.cache.enabled" value="false"/>
                 <entry key="ssl.enabled" value="false"/>
                 <entry key="ssl.reject_unauthorized" value="true"/>
             </map>
