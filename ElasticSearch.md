@@ -68,7 +68,7 @@ https://hub.docker.com/_/elasticsearch/
 
 List Indexes
 
-    curl -X GET "localhost:9200/_cat/indices?v"
+    curl -X GET "localhost:9200/_cat/indices/coalesce*?v"
 
 Delete Coalesce Indexes
 
