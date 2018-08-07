@@ -204,4 +204,4 @@ Search operators must always be written in upper camelcase.  Recordset and field
 | BBOX | Checks for a field value within the bounding box specified as the search value | 1
 | NullCheck | Checks for null field values | 0
 
-These are operators are a subject of the most common [OGC search operators](http://docs.geotools.org/latest/javadocs/org/opengis/filter/FilterFactory2.html).  Some operators may not work with some persisters and/or field types.
+These are operators are a subset of the most commonly used [OGC search operators](http://docs.geotools.org/latest/javadocs/org/opengis/filter/FilterFactory2.html).  Some operators may not work with some persisters and/or field types.
