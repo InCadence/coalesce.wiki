@@ -120,9 +120,14 @@ By default client side properties are stored in config/client.properties and you
 # Search Operators
 
 ## Endpoints
-All requests for a search can be made to this endpoint (the "simple" search endpoint is deprecated).  The search query itself consists of one or more sets of "criteria", each with a target field, search operator ("EqualTo", "Like", "Between", etc.), and search value or values.  These criteria sets are combined into "groups" joined by group operators ("AND", "OR"); search groups may be nested.  Numerical and boolean values can be entered as either the appropriate type or as strings; however, multiple search values (for example, as using with the "Between" operator) _must_ be entered as a single string, and separated by a space.  The default value of "matchCase" is true, but searches on some fields may not be case-sensitive, and searches on such fields will ignore the "matchCase" flag.
-
     /cxf/data/search/complex
+
+All requests for a search can be made to this endpoint (the "simple" search endpoint is deprecated).  The search query itself consists of one or more sets of "criteria", each with a target field, search operator ("EqualTo", "Like", "Between", etc.), and search value or values.  These criteria sets are combined into "groups" joined by group operators ("AND", "OR"); search groups may be nested.
+
+Numerical and boolean values can be entered as either the appropriate type or as strings; this applies to all fields in the request object.  However, multiple search values (for example, as using with the "Between" operator) _must_ be entered as a single string, and separated by a space.  The default value of "matchCase" is true, but searches on some fields may not be case-sensitive, and searches on such fields will ignore the "matchCase" flag.  Note that "matchCase" applies only to the search value(s).
+
+Search operators are case-sensitive.  Recordset and field/property names are passed through to the underlying persister without parsing; for most persisters, these values will be case-insensitive.
+
 
 | Method | Action | Status Code | Formats | Default Format | 
 |--------|--------|-------------|---------|----------------|
@@ -184,14 +189,15 @@ All requests for a search can be made to this endpoint (the "simple" search endp
 
 | Operator | Function | Number of Values
 | --- | --- | --- |
+| EqualTo | Finds an identical value | 1
 | Like | Finds a similar property | 1 
 | Between | Checks in a certain range between two values, specified/separated by a space in the string | 2
-| EqualTo | Finds an identical value | 1
 | NotEqualTo | Finds values not equal to the one specified | 1
 | GreaterThan | Checks if first sub-expression is greater than the second, separated by a space | 1
 | LessThan | Checks if first sub-expression is less than the second, separated by a space | 1
+[ NullCheck]
 
-At present, Coalesce supports a subset of the most common OGC search operators, which can be seen in the code linked [here](https://github.com/InCadence/coalesce/blob/654b1c1b20edffec7086ca7555bcac4c6597e40a/src/Coalesce.Services/Search/service-data/src/main/java/com/incadencecorp/coalesce/services/search/service/data/controllers/SearchDataController.java#L382-L458).
+At present, Coalesce supports a subset of the most common OGC search operators, which can be seen in the code linked [here](https://github.com/InCadence/coalesce/blob/654b1c1b20edffec7086ca7555bcac4c6597e40a/src/Coalesce.Services/Search/service-data/src/main/java/com/incadencecorp/coalesce/services/search/service/data/controllers/SearchDataController.java#L382-L458).  The strings used to call each operator is defined by the "NAME" field of the corresponding operator class.
 
-For details of OGC operators, see the documentation of the [FilterFactory2](http://docs.geotools.org/latest/javadocs/org/opengis/filter/FilterFactory2.html) class.
+For more details on the OGC operators, see the documentation of the [FilterFactory2](http://docs.geotools.org/latest/javadocs/org/opengis/filter/FilterFactory2.html) class.
 
