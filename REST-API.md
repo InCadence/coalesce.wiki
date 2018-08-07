@@ -120,7 +120,7 @@ By default client side properties are stored in config/client.properties and you
 # Search Operators
 
 ## Endpoints
-All requests for a search can be made to this endpoint (the "simple" search endpoint is deprecated).  The search query itself consists of one or more sets of "criteria", each with a target field, search operator ("EqualTo", "Like", "Between", etc.), and search value or values.  These criteria sets are combined into "groups" joined by group operators ("AND", "OR"); search groups may be nested.
+All requests for a search can be made to this endpoint (the "simple" search endpoint is deprecated).  The search query itself consists of one or more sets of "criteria", each with a target field, search operator ("EqualTo", "Like", "Between", etc.), and search value or values.  These criteria sets are combined into "groups" joined by group operators ("AND", "OR"); search groups may be nested.  All search values--even numbers and dates--must be submitted as strings; multiple values in the same criteria set must be space-separated.
 
     /cxf/data/search/complex
 
@@ -143,7 +143,7 @@ All requests for a search can be made to this endpoint (the "simple" search endp
                     "recordset":"coalesceentity",
                     "field":"name",
                     "operator":"EqualTo",
-                    "value":"",
+                    "value":"article",
                     "matchCase":false
                 }
             ],
@@ -162,7 +162,7 @@ All requests for a search can be made to this endpoint (the "simple" search endp
                             "recordset":"documentdb",
                             "field":"pagecount",
                             "operator":"Between",
-                            "value": [100, 200],
+                            "value": "100 200",
                             "matchCase":false
                         }
                     ]
