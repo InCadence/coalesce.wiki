@@ -117,7 +117,7 @@ By default client side properties are stored in config/client.properties and you
         </property>
     </bean>
 
-# Search Operators
+# Search
 
 ## Endpoints
     /cxf/data/search/complex
