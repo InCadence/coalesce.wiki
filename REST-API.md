@@ -192,3 +192,5 @@ All requests for a search can be made to this endpoint (the "simple" search endp
 | LessThan | Checks if first sub-expression is less than the second, separated by a space | 1
 
 URL for all OGC types: http://docs.geotools.org/latest/javadocs/org/opengis/filter/FilterFactory2.html
+
+[Supported](https://github.com/InCadence/coalesce/blob/654b1c1b20edffec7086ca7555bcac4c6597e40a/src/Coalesce.Services/Search/service-data/src/main/java/com/incadencecorp/coalesce/services/search/service/data/controllers/SearchDataController.java#L382-L458)
