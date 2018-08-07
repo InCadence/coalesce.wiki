@@ -126,7 +126,7 @@ All requests for a search can be made to this endpoint (the "simple" search endp
 
 Numerical and boolean values can be entered as either the appropriate type or as strings; this applies to all fields in the request object.  However, multiple search values (for example, as using with the "Between" operator) _must_ be entered as a single string, and separated by a space.  The default value of "matchCase" is true, but searches on some fields may not be case-sensitive, and searches on such fields will ignore the "matchCase" flag.  Note that "matchCase" applies only to the search value(s).
 
-Search operators are case-sensitive.  Recordset and field/property names are passed through to the underlying persister without parsing; for most persisters, these values will be case-insensitive.
+Search operators must always be written in upper camelcase.  Recordset and field/property names are passed through to the underlying persister(s) without parsing; for most persisters, these values will be case-insensitive.
 
 
 | Method | Action | Status Code | Formats | Default Format | 
@@ -145,11 +145,11 @@ Search operators are case-sensitive.  Recordset and field/property names are pas
             "operator":"OR",
             "criteria":[
                 {
-                    "recordset":"coalesceentity",
-                    "field":"name",
-                    "operator":"EqualTo",
-                    "value":"article",
-                    "matchCase":false
+                    "recordset": "coalesceentity",
+                    "field": "name",
+                    "operator": "EqualTo",
+                    "value": "article",
+                    "matchCase": false
                 }
             ],
             "groups":[
@@ -157,18 +157,19 @@ Search operators are case-sensitive.  Recordset and field/property names are pas
                     "operator": "AND", 
                     "criteria":[
                         {
-                            "recordset":"documentdb",
-                            "field":"documentttitle",
-                            "operator":"EqualTo",
-                            "value":"great expectations",
-                            "matchCase":false
+                            "recordset": "documentdb",
+                            "field": "documentttitle",
+                            "operator": "EqualTo",
+                            "value": "great expectations",
+                            "matchCase": false,
+                            "not": true
                         },
                         {
-                            "recordset":"documentdb",
-                            "field":"pagecount",
-                            "operator":"Between",
+                            "recordset": "documentdb",
+                            "field": "pagecount",
+                            "operator": "Between",
                             "value": "100 200",
-                            "matchCase":false
+                            "matchCase": false
                         }
                     ]
                 }
@@ -190,14 +191,17 @@ Search operators are case-sensitive.  Recordset and field/property names are pas
 | Operator | Function | Number of Values
 | --- | --- | --- |
 | EqualTo | Finds an identical value | 1
-| Like | Finds a similar property | 1 
-| Between | Checks in a certain range between two values, specified/separated by a space in the string | 2
-| NotEqualTo | Finds values not equal to the one specified | 1
-| GreaterThan | Checks if first sub-expression is greater than the second, separated by a space | 1
-| LessThan | Checks if first sub-expression is less than the second, separated by a space | 1
-[ NullCheck]
+| GreaterThan | Checks if search value is greater than field value | 1
+| GreaterThanOrEqualTo | Checks if search value is greater or equal to field value | 1
+| LessThan | Checks if search value is less than field value | 1
+| LessThanOrEqualTo | Checks if search value is less or equal to field value | 1
+| NotEqualTo | Finds field values not equal to the search value | 1
+| Like | Finds field values similar to the search value | 1 
+| Between | Checks for field values in the range between two space-separated search values | 2
+| During | Checks for field values between two space-separated date-time values | 2
+| After | Checks for a field value after the specified date-time value | 1
+| Before | Checks for a field value before the specified date-time value | 1
+| BBOX | Checks for a field value within the bounding box specified as the search value | 1
+[ NullCheck ] Checks for null field values | 0
 
-At present, Coalesce supports a subset of the most common OGC search operators, which can be seen in the code linked [here](https://github.com/InCadence/coalesce/blob/654b1c1b20edffec7086ca7555bcac4c6597e40a/src/Coalesce.Services/Search/service-data/src/main/java/com/incadencecorp/coalesce/services/search/service/data/controllers/SearchDataController.java#L382-L458).  The strings used to call each operator is defined by the "NAME" field of the corresponding operator class.
-
-For more details on the OGC operators, see the documentation of the [FilterFactory2](http://docs.geotools.org/latest/javadocs/org/opengis/filter/FilterFactory2.html) class.
-
+These are operators are a subject of the most common [OGC search operators](http://docs.geotools.org/latest/javadocs/org/opengis/filter/FilterFactory2.html).  Some operators may not work with some persisters and/or field types.
