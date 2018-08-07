@@ -160,9 +160,9 @@ All requests for a search can be made to this endpoint (the "simple" search endp
                         },
                         {
                             "recordset":"documentdb",
-                            "field":"documentsource",
-                            "operator":"EqualTo",
-                            "value":"old books publishing",
+                            "field":"pagecount",
+                            "operator":"GreaterThan",
+                            "value": 99,
                             "matchCase":false
                         }
                     ]
