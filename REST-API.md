@@ -122,7 +122,7 @@ By default client side properties are stored in config/client.properties and you
 ## Endpoints
     /cxf/data/search/complex
 
-All requests for a search can be made to this endpoint (the "simple" search endpoint is deprecated).  The search query itself consists of one or more sets of "criteria", each with a target field, search operator ("EqualTo", "Like", "Between", etc.), and search value or values.  These criteria sets are combined into "groups" joined by group operators ("AND", "OR"); search groups may be nested.
+All requests for a search can be made to this endpoint (the "simple" search endpoint is deprecated).  The search query itself consists of one or more sets of "criteria", each with a target field, search operator ("EqualTo", "Like", "Between", etc.), and search value or values.  To negate the search operator in a given criteria set (and retrieve results that do _not_ match the search criteria), add the attribute "not" with a value of true.  Criteria sets are combined into "groups" joined by group operators ("AND", "OR"); search groups may be nested.
 
 Numerical and boolean values can be entered as either the appropriate type or as strings; this applies to all fields in the request object.  However, multiple search values (for example, as required by the "Between" operator) _must_ be entered as a single string, and separated by a space.  The default value of "matchCase" is true, but searches on some fields may not be case-sensitive, depending on the persister and field type, and searches on such fields will ignore the "matchCase" flag.  Note that "matchCase" applies only to the search value(s).
 
