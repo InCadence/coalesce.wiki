@@ -120,7 +120,7 @@ By default client side properties are stored in config/client.properties and you
 # Search Operators
 
 ## Endpoints
-All requests for a search can be made to this endpoint (the "simple" search endpoint is deprecated).
+All requests for a search can be made to this endpoint (the "simple" search endpoint is deprecated).  The search query itself consists of one or more sets of "criteria", each with a target field, search operator ("EqualTo", "Like", "Between", etc.), and search value or values.  These criteria sets are combined into "groups" joined by group operators ("AND", "OR"); search groups may be nested.
 
     /cxf/data/search/complex
 
@@ -161,19 +161,20 @@ All requests for a search can be made to this endpoint (the "simple" search endp
 
 ***
 
-## Complex Search Functions
+## Search Group Operators
 
-| Operators | Function | 
-|------|------|
-|Group Operators| | 
+| Operator | Function | 
 | AND | Finds equal results in separate queries | 
 | OR | Finds values that are in either query | 
-|Criteria Operators| | 
-| Like | Finds a similar property | 
-| Between | Checks in a certain range between two values, specified/separated by a space in the string | 
-| EqualTo | Finds an identical value | 
-| NotEqualTo | Finds values not equal to the one specified |
-| GreaterThan | Checks if first sub-expression is greater than the second, separated by a space | 
-| LessThan | Checks if first sub-expression is less than the second, separated by a space | 
+
+## Search Criteria Operators
+
+| Operator | Function | Number of Values
+| Like | Finds a similar property | 1 
+| Between | Checks in a certain range between two values, specified/separated by a space in the string | 2
+| EqualTo | Finds an identical value | 1
+| NotEqualTo | Finds values not equal to the one specified | 1
+| GreaterThan | Checks if first sub-expression is greater than the second, separated by a space | 1
+| LessThan | Checks if first sub-expression is less than the second, separated by a space | 1
 
 URL for all OGC types: http://docs.geotools.org/latest/javadocs/org/opengis/filter/FilterFactory2.html
