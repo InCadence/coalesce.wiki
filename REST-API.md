@@ -128,7 +128,7 @@ All requests for a search can be made to this endpoint (the "simple" search endp
 |--------|--------|-------------|---------|----------------|
 | POST | Sends data containing request to the server | 200 | JSON | JSON |
 
-## Data Configuration
+## Search Data Format
 
     {
         "pageSize":200,
