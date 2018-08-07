@@ -164,12 +164,14 @@ All requests for a search can be made to this endpoint (the "simple" search endp
 ## Search Group Operators
 
 | Operator | Function | 
+| --- | --- |
 | AND | Finds equal results in separate queries | 
 | OR | Finds values that are in either query | 
 
 ## Search Criteria Operators
 
 | Operator | Function | Number of Values
+| --- | --- | --- |
 | Like | Finds a similar property | 1 
 | Between | Checks in a certain range between two values, specified/separated by a space in the string | 2
 | EqualTo | Finds an identical value | 1
