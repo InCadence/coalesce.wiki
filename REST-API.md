@@ -162,7 +162,7 @@ All requests for a search can be made to this endpoint (the "simple" search endp
                             "recordset":"documentdb",
                             "field":"pagecount",
                             "operator":"Between",
-                            "value": [100,200],
+                            "value": [100, 200],
                             "matchCase":false
                         }
                     ]
