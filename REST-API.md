@@ -120,13 +120,13 @@ By default client side properties are stored in config/client.properties and you
 # Search Operators
 
 ## Endpoints
-All requests for a search can be made to this endpoint
+All requests for a search can be made to this endpoint (the "simple" search endpoint is deprecated).
 
     /cxf/data/search/complex
 
 | Method | Action | Status Code | Formats | Default Format | 
 |--------|--------|-------------|---------|----------------|
-| POST | Sends data containing request to the server | 200 | XML, JSON | JSON |
+| POST | Sends data containing request to the server | 200 | JSON | JSON |
 
 ## Data Configuration
 
