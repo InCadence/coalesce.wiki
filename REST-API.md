@@ -191,7 +191,7 @@ All requests for a search can be made to this endpoint (the "simple" search endp
 | GreaterThan | Checks if first sub-expression is greater than the second, separated by a space | 1
 | LessThan | Checks if first sub-expression is less than the second, separated by a space | 1
 
-At present, Coalesce supports a limited subset of OGC search operators, which can be seen in the code linked [here](https://github.com/InCadence/coalesce/blob/654b1c1b20edffec7086ca7555bcac4c6597e40a/src/Coalesce.Services/Search/service-data/src/main/java/com/incadencecorp/coalesce/services/search/service/data/controllers/SearchDataController.java#L382-L458).
+At present, Coalesce supports a subset of the most common OGC search operators, which can be seen in the code linked [here](https://github.com/InCadence/coalesce/blob/654b1c1b20edffec7086ca7555bcac4c6597e40a/src/Coalesce.Services/Search/service-data/src/main/java/com/incadencecorp/coalesce/services/search/service/data/controllers/SearchDataController.java#L382-L458).
 
-For details of OGC operators, see the documentation of the [FilterFactory2] (http://docs.geotools.org/latest/javadocs/org/opengis/filter/FilterFactory2.html) class.
+For details of OGC operators, see the documentation of the [FilterFactory2](http://docs.geotools.org/latest/javadocs/org/opengis/filter/FilterFactory2.html) class.
 
