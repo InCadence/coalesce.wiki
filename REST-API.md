@@ -120,7 +120,7 @@ By default client side properties are stored in config/client.properties and you
 # Search Operators
 
 ## Endpoints
-All requests for a search can be made to this endpoint (the "simple" search endpoint is deprecated).  The search query itself consists of one or more sets of "criteria", each with a target field, search operator ("EqualTo", "Like", "Between", etc.), and search value or values.  These criteria sets are combined into "groups" joined by group operators ("AND", "OR"); search groups may be nested.  All search values--even numbers and dates--must be submitted as strings; multiple values in the same criteria set must be space-separated.
+All requests for a search can be made to this endpoint (the "simple" search endpoint is deprecated).  The search query itself consists of one or more sets of "criteria", each with a target field, search operator ("EqualTo", "Like", "Between", etc.), and search value or values.  These criteria sets are combined into "groups" joined by group operators ("AND", "OR"); search groups may be nested.  Numerical and boolean values can be entered as either the appropriate type or as strings; however, multiple search values (for example, as using with the "Between" operator) [i]must[/i] be entered as a single string, and separated by a space.  The default value of "matchCase" is true, but searches on some fields may not be case-sensitive, and searches on such fields will ignore the "matchCase" flag.
 
     /cxf/data/search/complex
 
@@ -191,6 +191,7 @@ All requests for a search can be made to this endpoint (the "simple" search endp
 | GreaterThan | Checks if first sub-expression is greater than the second, separated by a space | 1
 | LessThan | Checks if first sub-expression is less than the second, separated by a space | 1
 
-URL for all OGC types: http://docs.geotools.org/latest/javadocs/org/opengis/filter/FilterFactory2.html
+At present, Coalesce supports a limited subset of OGC search operators, which can be seen in the code linked [here](https://github.com/InCadence/coalesce/blob/654b1c1b20edffec7086ca7555bcac4c6597e40a/src/Coalesce.Services/Search/service-data/src/main/java/com/incadencecorp/coalesce/services/search/service/data/controllers/SearchDataController.java#L382-L458)
 
-[Supported](https://github.com/InCadence/coalesce/blob/654b1c1b20edffec7086ca7555bcac4c6597e40a/src/Coalesce.Services/Search/service-data/src/main/java/com/incadencecorp/coalesce/services/search/service/data/controllers/SearchDataController.java#L382-L458)
+For details of OGC operators, see the documentation of URL FilterFactory2: http://docs.geotools.org/latest/javadocs/org/opengis/filter/FilterFactory2.html
+
