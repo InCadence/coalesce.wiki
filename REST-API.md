@@ -146,8 +146,7 @@ All requests for a search can be made to this endpoint (the "simple" search endp
                     "value":"",
                     "matchCase":false
                 }
-            ]
-        }
+            ],
             "groups":[
                 {
                     "operator": "AND", 
@@ -166,7 +165,10 @@ All requests for a search can be made to this endpoint (the "simple" search endp
                             "value":"old books publishing",
                             "matchCase":false
                         }
-                   ]
+                    ]
+                }
+            ]
+        }
     }
 
 ***
