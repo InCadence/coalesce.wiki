@@ -137,18 +137,9 @@ All requests for a search can be made to this endpoint (the "simple" search endp
             "CoalesceEntity.name"
         ],
         "group":{
-            "operator":"AND",
+            "operator":"OR",
             "criteria":[
                 {
-                    "key":0,
-                    "recordset":"coalesceentity",
-                    "field":"objectkey",
-                    "operator":"EqualTo",
-                    "value":"",
-                    "matchCase":false
-                },
-                {
-                    "key":0,
                     "recordset":"coalesceentity",
                     "field":"name",
                     "operator":"EqualTo",
@@ -157,6 +148,25 @@ All requests for a search can be made to this endpoint (the "simple" search endp
                 }
             ]
         }
+            "groups":[
+                {
+                    "operator": "AND", 
+                    "criteria":[
+                        {
+                            "recordset":"documentdb",
+                            "field":"documentttitle",
+                            "operator":"EqualTo",
+                            "value":"great expectations",
+                            "matchCase":false
+                        },
+                        {
+                            "recordset":"documentdb",
+                            "field":"documentsource",
+                            "operator":"EqualTo",
+                            "value":"old books publishing",
+                            "matchCase":false
+                        }
+                   ]
     }
 
 ***
