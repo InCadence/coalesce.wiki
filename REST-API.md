@@ -2,6 +2,95 @@ All of these endpoints are hosted behind the server bean, which defaults to the 
 
     /cxf/data
 
+# Search
+
+## Endpoints
+    /cxf/data/search/complex
+
+All requests for a search can be made to this endpoint (the "simple" search endpoint is deprecated).  The search query itself consists of one or more sets of "criteria", each with a target field, search operator ("EqualTo", "Like", "Between", etc.), and search value or values.  To negate the search operator in a given criteria set (and retrieve results that do _not_ match the search criteria), add the attribute "not" with a value of true.  Criteria sets are combined into "groups" joined by group operators ("AND", "OR"); search groups may be nested.
+
+Numerical and boolean values can be entered as either the appropriate type or as strings; this applies to all fields in the request object.  However, multiple search values (for example, as required by the "Between" operator) _must_ be entered as a single string, and separated by a space.  The default value of "matchCase" is true, but searches on some fields may not be case-sensitive, depending on the persister and field type, and searches on such fields will ignore the "matchCase" flag.  Note that "matchCase" applies only to the search value(s).
+
+Search operators must always be written in upper camelcase, while group operators are case-insensitive.  Recordset and field/property names are passed through to the underlying persister(s) without parsing; for most persisters, these values will be case-insensitive.
+
+
+| Method | Action | Status Code | Formats | Default Format | 
+|--------|--------|-------------|---------|----------------|
+| POST | Sends data containing request to the server | 200 | JSON | JSON |
+
+## Search Data Format
+
+    {
+        "pageSize":200,
+        "pageNumber":1,
+        "propertyNames":[
+            "CoalesceEntity.name"
+        ],
+        "group":{
+            "operator":"OR",
+            "criteria":[
+                {
+                    "recordset": "coalesceentity",
+                    "field": "name",
+                    "operator": "EqualTo",
+                    "value": "article",
+                    "matchCase": false
+                }
+            ],
+            "groups":[
+                {
+                    "operator": "AND", 
+                    "criteria":[
+                        {
+                            "recordset": "documentdb",
+                            "field": "documentttitle",
+                            "operator": "EqualTo",
+                            "value": "great expectations",
+                            "matchCase": false,
+                            "not": true
+                        },
+                        {
+                            "recordset": "documentdb",
+                            "field": "pagecount",
+                            "operator": "Between",
+                            "value": "100 200",
+                            "matchCase": false
+                        }
+                    ]
+                }
+            ]
+        }
+    }
+
+***
+
+## Search Group Operators
+
+| Operator | Function | 
+| --- | --- |
+| AND | Finds equal results in separate queries | 
+| OR | Finds values that are in either query | 
+
+## Search Criteria Operators
+
+| Operator | Function | Number of Values
+| --- | --- | --- |
+| EqualTo | Finds an identical value | 1
+| GreaterThan | Checks if search value is greater than field value | 1
+| GreaterThanOrEqualTo | Checks if search value is greater or equal to field value | 1
+| LessThan | Checks if search value is less than field value | 1
+| LessThanOrEqualTo | Checks if search value is less or equal to field value | 1
+| NotEqualTo | Finds field values not equal to the search value | 1
+| Like | Finds field values similar to the search value | 1 
+| Between | Checks for field values in the range between two space-separated search values | 2
+| During | Checks for field values between two space-separated date-time values | 2
+| After | Checks for a field value after the specified date-time value | 1
+| Before | Checks for a field value before the specified date-time value | 1
+| BBOX | Checks for a field value within the bounding box specified as the search value | 1
+| NullCheck | Checks for null field values | 0
+
+These are operators are a subset of the most commonly used [OGC search operators](http://docs.geotools.org/latest/javadocs/org/opengis/filter/FilterFactory2.html).  Some operators may not work with some persisters and/or field types.
+
 # Entity Data Controller
 
 ## Endpoints
@@ -117,91 +206,3 @@ By default client side properties are stored in config/client.properties and you
         </property>
     </bean>
 
-# Entity Search
-
-## Endpoints
-    /cxf/data/search/complex
-
-All requests for a search can be made to this endpoint (the "simple" search endpoint is deprecated).  The search query itself consists of one or more sets of "criteria", each with a target field, search operator ("EqualTo", "Like", "Between", etc.), and search value or values.  To negate the search operator in a given criteria set (and retrieve results that do _not_ match the search criteria), add the attribute "not" with a value of true.  Criteria sets are combined into "groups" joined by group operators ("AND", "OR"); search groups may be nested.
-
-Numerical and boolean values can be entered as either the appropriate type or as strings; this applies to all fields in the request object.  However, multiple search values (for example, as required by the "Between" operator) _must_ be entered as a single string, and separated by a space.  The default value of "matchCase" is true, but searches on some fields may not be case-sensitive, depending on the persister and field type, and searches on such fields will ignore the "matchCase" flag.  Note that "matchCase" applies only to the search value(s).
-
-Search operators must always be written in upper camelcase, while group operators are case-insensitive.  Recordset and field/property names are passed through to the underlying persister(s) without parsing; for most persisters, these values will be case-insensitive.
-
-
-| Method | Action | Status Code | Formats | Default Format | 
-|--------|--------|-------------|---------|----------------|
-| POST | Sends data containing request to the server | 200 | JSON | JSON |
-
-## Search Data Format
-
-    {
-        "pageSize":200,
-        "pageNumber":1,
-        "propertyNames":[
-            "CoalesceEntity.name"
-        ],
-        "group":{
-            "operator":"OR",
-            "criteria":[
-                {
-                    "recordset": "coalesceentity",
-                    "field": "name",
-                    "operator": "EqualTo",
-                    "value": "article",
-                    "matchCase": false
-                }
-            ],
-            "groups":[
-                {
-                    "operator": "AND", 
-                    "criteria":[
-                        {
-                            "recordset": "documentdb",
-                            "field": "documentttitle",
-                            "operator": "EqualTo",
-                            "value": "great expectations",
-                            "matchCase": false,
-                            "not": true
-                        },
-                        {
-                            "recordset": "documentdb",
-                            "field": "pagecount",
-                            "operator": "Between",
-                            "value": "100 200",
-                            "matchCase": false
-                        }
-                    ]
-                }
-            ]
-        }
-    }
-
-***
-
-## Search Group Operators
-
-| Operator | Function | 
-| --- | --- |
-| AND | Finds equal results in separate queries | 
-| OR | Finds values that are in either query | 
-
-## Search Criteria Operators
-
-| Operator | Function | Number of Values
-| --- | --- | --- |
-| EqualTo | Finds an identical value | 1
-| GreaterThan | Checks if search value is greater than field value | 1
-| GreaterThanOrEqualTo | Checks if search value is greater or equal to field value | 1
-| LessThan | Checks if search value is less than field value | 1
-| LessThanOrEqualTo | Checks if search value is less or equal to field value | 1
-| NotEqualTo | Finds field values not equal to the search value | 1
-| Like | Finds field values similar to the search value | 1 
-| Between | Checks for field values in the range between two space-separated search values | 2
-| During | Checks for field values between two space-separated date-time values | 2
-| After | Checks for a field value after the specified date-time value | 1
-| Before | Checks for a field value before the specified date-time value | 1
-| BBOX | Checks for a field value within the bounding box specified as the search value | 1
-| NullCheck | Checks for null field values | 0
-
-These are operators are a subset of the most commonly used [OGC search operators](http://docs.geotools.org/latest/javadocs/org/opengis/filter/FilterFactory2.html).  Some operators may not work with some persisters and/or field types.
