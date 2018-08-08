@@ -2,6 +2,8 @@ All of these endpoints are hosted behind the server bean, which defaults to the 
 
     /cxf/data
 
+Where a response format (JSON or XML) is supplied as part of the endpoint, it must be supplied in lowercase.
+
 # Search
 
 ## Endpoint
