@@ -11,7 +11,7 @@ All of these endpoints are hosted behind the server bean which defaults to the f
 | Method | Action | Status Code | Formats | Default Format | 
 | --- | --- | --- | --- | --- |
 | GET | Retrieves an entity in the specified format. | 200 | XML, JSON | JSON | 
-| PUT | Create a new entity | 200 | XML, JSON | JSON | 
+| PUT | Creates a new entity | 200 | XML, JSON | JSON | 
 | POST | Updates an existing entity | 200 | XML, JSON | JSON | 
 | DELETE | Marks the entity as deleted | 200 | | | 
 
