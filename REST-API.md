@@ -16,9 +16,9 @@ Numerical and boolean values can be entered as either the appropriate type or as
 Search operators must always be written in upper camelcase, while group operators are case-insensitive.  Recordset and field/property names are passed through to the underlying persister(s) without parsing; for most persisters, these values will be case-insensitive.
 
 
-| Method | Action | Status Code | Formats | Default Format | 
-|--------|--------|-------------|---------|----------------|
-| POST | Sends data containing request to the server | 200 | JSON | JSON |
+| Method | Action | Status Code | Format | 
+|--------|--------|-------------|----------------|
+| POST | Sends data containing request to the server | 200 | JSON |
 
 ## Search Data Format
 
@@ -99,11 +99,11 @@ These are operators are a subset of the most commonly used [OGC search operators
 
     /entity/<key>[.<format>]
 
-| Method | Action | Status Code | Formats | Default Format | 
+| Method | Action | Status Code | Format Endpoints | Default Format | 
 | --- | --- | --- | --- | --- |
-| GET | Retrieves an entity in the specified format. | 200 | XML, JSON ("xml", "json") | JSON | 
-| PUT | Creates a new entity | 200 | XML, JSON ("xml", "json")  | JSON | 
-| POST | Updates an existing entity | 200 | XML, JSON ("xml", "json")  | JSON | 
+| GET | Retrieves an entity in the specified format. | 200 | xml, json | JSON | 
+| PUT | Creates a new entity | 200 | xml, json  | JSON | 
+| POST | Updates an existing entity | 200 | xml, json  | JSON | 
 | DELETE | Marks the entity as deleted | 200 | | | 
 
 ## Configuration
@@ -123,41 +123,41 @@ These are operators are a subset of the most commonly used [OGC search operators
 
     /templates
 
-| Method | Action | Status Code | Formats | Default Format | 
+| Method | Action | Status Code | Format | 
 | --- | --- | --- | --- | --- |
-| GET | Retrieves a list of registered templates | 200 | JSON | JSON | 
+| GET | Retrieves a list of registered templates | 200 | JSON | 
 
     /templates/<key>[.<format>]
 
-| Method | Action | Status Code | Formats | Default Format | 
+| Method | Action | Status Code | Format Endpoints | Default Format | 
 | --- | --- | --- | --- | --- |
-| GET | Retrieves Entity template | 200 | XML, JSON ("xml", "json")  | JSON | 
+| GET | Retrieves Entity template | 200 | xml, json | JSON | 
 | PUT | Registers Entity template that has already been saved | 200 | | | 
-| POST | Saves Entity template | 200 | XML, JSON ("xml", "json")  | JSON | 
+| POST | Saves Entity template | 200 | xml, json  | JSON | 
 
     /templates/<name>/<source>/<version>[.<format>]
 
-| Method | Action | Status Code | Formats | Default Format | 
+| Method | Action | Status Code | Format Endpoints | Default Format | 
 | --- | --- | --- | --- | --- |
-| GET | Retrieves Entity template | 200 | XML, JSON ("xml", "json")  | JSON | 
+| GET | Retrieves Entity template | 200 | xml, json  | JSON | 
 
     /templates/<key>/new[.<format>]
 
-| Method | Action | Status Code | Formats | Default Format | 
+| Method | Action | Status Code | Format Endpoints | Default Format | 
 | --- | --- | --- | --- | --- |
-| GET | Returns a newly created entity for the provided template | 200 | XML, JSON ("xml", "json")  | JSON | 
+| GET | Returns a newly created entity for the provided template | 200 | xml, json  | JSON | 
 
     /templates/<key>/recordsets
 
-| Method | Action | Status Code | Formats | Default Format | 
+| Method | Action | Status Code | Format | 
 | --- | --- | --- | --- | --- |
-| GET | Returns the template's recordsets | 200 | JSON | JSON | 
+| GET | Returns the template's recordsets | 200 | JSON | 
 
     /templates/<key>/recordsets/<recordset key>/fields
 
-| Method | Action | Status Code | Formats | Default Format | 
+| Method | Action | Status Code | Format | 
 | --- | --- | --- | --- | --- |
-| GET | Returns the recordset's fields | 200 | JSON | JSON | 
+| GET | Returns the recordset's fields | 200 | JSON | 
 
 ## Configuration
 
@@ -175,25 +175,25 @@ These are operators are a subset of the most commonly used [OGC search operators
 
     /property
 
-| Method | Action | Status Code | Formats | Default Format | 
+| Method | Action | Status Code | Format | 
 | --- | --- | --- | --- | --- |
-| GET | Gets all the properties and their values | 200 | JSON | JSON| 
-| POST| Gets multiple (Passed in as an array) property's values | 200 | JSON | JSON| 
-| PUT| Sets multiple properties | 200 | JSON | JSON| 
+| GET | Gets all the properties and their values | 200 | JSON| 
+| POST| Gets multiple (Passed in as an array) property's values | 200 | JSON| 
+| PUT| Sets multiple properties | 200 | JSON| 
 
     /property/<name>
 
-| Method | Action | Status Code | Formats | Default Format | 
+| Method | Action | Status Code | Format | 
 | --- | --- | --- | --- | --- |
-| GET | Gets the property value | 200 | Text | Text | 
-| PUT| Sets the property value | 200 | Text | Text | 
+| GET | Gets the property value | 200 | Text | 
+| PUT| Sets the property value | 200 | Text | 
 
     /property/<name>.json
 
-| Method | Action | Status Code | Formats | Default Format | 
+| Method | Action | Status Code | Format | 
 | --- | --- | --- | --- | --- |
-| GET | Gets the json document | 200 | JSON | JSON | 
-| PUT| Saves the json document | 200 | JSON | JSON | 
+| GET | Gets the json document | 200 | JSON | 
+| PUT| Saves the json document | 200 | JSON | 
 
 ## Configuration
 
