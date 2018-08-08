@@ -101,9 +101,9 @@ These are operators are a subset of the most commonly used [OGC search operators
 
 | Method | Action | Status Code | Formats | Default Format | 
 | --- | --- | --- | --- | --- |
-| GET | Retrieves an entity in the specified format. | 200 | XML, JSON | JSON | 
-| PUT | Creates a new entity | 200 | XML, JSON | JSON | 
-| POST | Updates an existing entity | 200 | XML, JSON | JSON | 
+| GET | Retrieves an entity in the specified format. | 200 | XML, JSON ("xml", "json") | JSON | 
+| PUT | Creates a new entity | 200 | XML, JSON ("xml", "json")  | JSON | 
+| POST | Updates an existing entity | 200 | XML, JSON ("xml", "json")  | JSON | 
 | DELETE | Marks the entity as deleted | 200 | | | 
 
 ## Configuration
@@ -131,21 +131,21 @@ These are operators are a subset of the most commonly used [OGC search operators
 
 | Method | Action | Status Code | Formats | Default Format | 
 | --- | --- | --- | --- | --- |
-| GET | Retrieves Entity template | 200 | XML, JSON | JSON | 
+| GET | Retrieves Entity template | 200 | XML, JSON ("xml", "json")  | JSON | 
 | PUT | Registers Entity template that has already been saved | 200 | | | 
-| POST | Saves Entity template | 200 | XML, JSON | JSON | 
+| POST | Saves Entity template | 200 | XML, JSON ("xml", "json")  | JSON | 
 
     /templates/<name>/<source>/<version>[.<format>]
 
 | Method | Action | Status Code | Formats | Default Format | 
 | --- | --- | --- | --- | --- |
-| GET | Retrieves Entity template | 200 | XML, JSON | JSON | 
+| GET | Retrieves Entity template | 200 | XML, JSON ("xml", "json")  | JSON | 
 
     /templates/<key>/new[.<format>]
 
 | Method | Action | Status Code | Formats | Default Format | 
 | --- | --- | --- | --- | --- |
-| GET | Returns a newly created entity for the provided template | 200 | XML, JSON | JSON | 
+| GET | Returns a newly created entity for the provided template | 200 | XML, JSON ("xml", "json")  | JSON | 
 
     /templates/<key>/recordsets
 
