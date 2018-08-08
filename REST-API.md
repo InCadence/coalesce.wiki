@@ -4,7 +4,7 @@ All of these endpoints are hosted behind the server bean, which defaults to the 
 
 # Search
 
-## Endpoints
+## Endpoint
     /cxf/data/search/complex
 
 All requests for a search can be made to this endpoint (the "simple" search endpoint is deprecated).  The search query itself consists of one or more sets of "criteria", each with a target field, search operator ("EqualTo", "Like", "Between", etc.), and search value or values.  To negate the search operator in a given criteria set (and retrieve results that do _not_ match the search criteria), add the attribute "not" with a value of true.  Criteria sets are combined into "groups" joined by group operators ("AND", "OR"); search groups may be nested.
