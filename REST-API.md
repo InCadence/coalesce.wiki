@@ -78,7 +78,7 @@ All of these endpoints are hosted behind the server bean, which defaults to the 
         </argument>
     </bean>
 
-# Property Controller
+# Property Data Controller
 
 ## Endpoints
 
@@ -117,7 +117,7 @@ By default client side properties are stored in config/client.properties and you
         </property>
     </bean>
 
-# Search
+# Entity Search
 
 ## Endpoints
     /cxf/data/search/complex
