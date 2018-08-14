@@ -22,5 +22,4 @@ This implementation connects to a Neo4j datastore.
                 <property name="password" value="${Password}" />
             </bean>
         </property>
-        <property name="includeXml" value="true" />
     </bean>
