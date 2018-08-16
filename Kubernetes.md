@@ -10,7 +10,7 @@ If you want to run a local cluster you have two options:
 
 ### Using minikube
 * Install minikube on your local machine
-* run `start minikube` _make sure you use the right driver and add correct insecure registry if you choose to do so_
+* run `start minikube` _make sure you use the right virtual machine driver and add correct insecure registry if you choose to do so_
 
 
 To verify installation and deployment, run `kubectl version`
