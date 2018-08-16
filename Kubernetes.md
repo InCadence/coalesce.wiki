@@ -35,7 +35,7 @@ To easily deploy the coalesce stack to kubernetes, 'kompose' can be installed to
 * run kompose up 
 
 This will pull each docker image into the minikube vm, from this, deployments and pods will be created
-##More on kubernetes
+## More on kubernetes
 Kubernetes is built to dynamically loadbalance and scale using their "expendable" pod structure, when you scale a deployment up, it will create pods. A pod is a container build ontop of a docker image. When you scale down, pods are destroyed. To make these deployments available with changing IP addresses or multiple virtual ports, kubernetes _services_ are to be used.
 
 * Create a service to expose your deployment
