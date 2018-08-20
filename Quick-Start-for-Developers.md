@@ -13,12 +13,15 @@ Open docker preferences, navigate to daemon settings, and add insecure registry 
 Pull coalesce image from nexus server and build container
 
     docker run --name coalesce -p 127.0.0.1:8181:8181 -p 127.0.0.1:8101:8101 nexusIP:port/coalesce-karaf
-Example
+For example:
 
     docker run --name coalesce -p 127.0.0.1:8181:8181 -p 127.0.0.1:8101:8101 192.168.11.3:8082/coalesce-karaf
 Boot docker image using local maven repository for maven testing
 
     docker run -v ~/.m2/repository:/opt/karaf/system -p 127.0.0.1:8181:8181 -p 127.0.0.1:8101:8101 nexusIP:port/coalesce-karaf
+Once the container has been installed on a machine, it can be run normally by name in Docker:
+docker start coalesce
+docker stop coalesce
 
 ## Install Eclipse or another IDE for Java
 
