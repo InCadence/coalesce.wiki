@@ -99,6 +99,8 @@ These are operators are a subset of the most commonly used [OGC search operators
 
     /entity/<key>[.<format>]
 
+For both the PUT (create) and POST (update) operations, the data block should consist of a JSON or XML representation of the entity in question.  If a partial entity is uploaded (for example, an entity with records missing some fields, or with a recordset missing some records), the server will fill in empty attributes with default or null values (for a create) or with the values of the existing entity (for update).
+
 | Method | Action | Status Code | Format Endpoints | Default Format | 
 | --- | --- | --- | --- | --- |
 | GET | Retrieves an entity in the specified format. | 200 | xml, json | JSON | 
