@@ -152,13 +152,13 @@ For both the PUT (create) and POST (update) operations, the data block should co
     /templates/<key>/recordsets
 
 | Method | Action | Status Code | Format | 
-| --- | --- | --- | --- | --- |
+| --- | --- | --- | --- |
 | GET | Returns the template's recordsets | 200 | JSON | 
 
     /templates/<key>/recordsets/<recordset key>/fields
 
 | Method | Action | Status Code | Format | 
-| --- | --- | --- | --- | --- |
+| --- | --- | --- | --- |
 | GET | Returns the recordset's fields | 200 | JSON | 
 
 ## Configuration
@@ -178,7 +178,7 @@ For both the PUT (create) and POST (update) operations, the data block should co
     /property
 
 | Method | Action | Status Code | Format | 
-| --- | --- | --- | --- | --- |
+| --- | --- | --- | --- |
 | GET | Gets all the properties and their values | 200 | JSON| 
 | POST| Gets multiple (Passed in as an array) property's values | 200 | JSON| 
 | PUT| Sets multiple properties | 200 | JSON| 
@@ -186,14 +186,14 @@ For both the PUT (create) and POST (update) operations, the data block should co
     /property/<name>
 
 | Method | Action | Status Code | Format | 
-| --- | --- | --- | --- | --- |
+| --- | --- | --- | --- |
 | GET | Gets the property value | 200 | Text | 
 | PUT| Sets the property value | 200 | Text | 
 
     /property/<name>.json
 
 | Method | Action | Status Code | Format | 
-| --- | --- | --- | --- | --- |
+| --- | --- | --- | --- |
 | GET | Gets the json document | 200 | JSON | 
 | PUT| Saves the json document | 200 | JSON | 
 
