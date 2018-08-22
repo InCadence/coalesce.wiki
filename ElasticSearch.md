@@ -13,7 +13,7 @@ This implementation connects to a Postgres datastore.
 
 ### Bean
 
-    <bean id="persister" class="com.incadencecorp.coalesce.framework.persistance.elasticsearch.ElasticSearchPersistorSearch">
+    <bean id="persister" class="com.incadencecorp.coalesce.framework.persistance.elasticsearch.ElasticSearchPersistorSearch" >
         <argument>
             <map>
                 <entry key="elastic.isAuthoritative" value="true"/>
