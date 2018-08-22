@@ -104,9 +104,9 @@ For both the PUT (create) and POST (update) operations, the data block should co
 | Method | Action | Status Code | Format Endpoints | Default Format | 
 | --- | --- | --- | --- | --- |
 | GET | Retrieves an entity in the specified format. | 200 | xml, json | JSON | 
-| PUT | Creates a new entity | 200 | xml, json  | JSON | 
-| POST | Updates an existing entity | 200 | xml, json  | JSON | 
-| DELETE | Marks the entity as deleted | 200 | | | 
+| PUT | Creates a new entity | 204 | xml, json  | JSON | 
+| POST | Updates an existing entity | 204 | xml, json  | JSON | 
+| DELETE | Marks the entity as deleted | 204 | | | 
 
 ## Configuration
 
@@ -134,8 +134,8 @@ For both the PUT (create) and POST (update) operations, the data block should co
 | Method | Action | Status Code | Format Endpoints | Default Format | 
 | --- | --- | --- | --- | --- |
 | GET | Retrieves Entity template | 200 | xml, json | JSON | 
-| PUT | Registers Entity template that has already been saved | 200 | | | 
-| POST | Saves Entity template | 200 | xml, json  | JSON | 
+| PUT | Registers Entity template that has already been saved | 204 | | | 
+| POST | Saves Entity template | 204 | xml, json  | JSON | 
 
     /templates/<name>/<source>/<version>[.<format>]
 
@@ -180,22 +180,22 @@ For both the PUT (create) and POST (update) operations, the data block should co
 | Method | Action | Status Code | Format | 
 | --- | --- | --- | --- |
 | GET | Gets all the properties and their values | 200 | JSON| 
-| POST| Gets multiple (Passed in as an array) property's values | 200 | JSON| 
-| PUT| Sets multiple properties | 200 | JSON| 
+| POST| Gets multiple (Passed in as an array) property's values | 204 | JSON| 
+| PUT| Sets multiple properties | 204 | JSON| 
 
     /property/<name>
 
 | Method | Action | Status Code | Format | 
 | --- | --- | --- | --- |
 | GET | Gets the property value | 200 | Text | 
-| PUT| Sets the property value | 200 | Text | 
+| PUT| Sets the property value | 204 | Text | 
 
     /property/<name>.json
 
 | Method | Action | Status Code | Format | 
 | --- | --- | --- | --- |
 | GET | Gets the json document | 200 | JSON | 
-| PUT| Saves the json document | 200 | JSON | 
+| PUT| Saves the json document | 204 | JSON | 
 
 ## Configuration
 
