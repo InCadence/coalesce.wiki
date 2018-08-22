@@ -126,7 +126,7 @@ For both the PUT (create) and POST (update) operations, the data block should co
     /templates
 
 | Method | Action | Status Code | Format | 
-| --- | --- | --- | --- | --- |
+| --- | --- | --- | --- | 
 | GET | Retrieves a list of registered templates | 200 | JSON | 
 
     /templates/<key>[.<format>]
