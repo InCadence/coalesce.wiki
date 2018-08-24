@@ -136,7 +136,7 @@ For both the PUT (create) and POST (update) operations, the data block should co
 | GET | Retrieves an entity template | 200 | xml, json | JSON | 
 | PUT | Registers an entity template that has already been saved | 200 | | | 
 | POST | Saves an entity template | 200 | xml, json  | JSON | 
-| POST | Marks an entity template as deleted | 204 | xml, json  | JSON | 
+| DELETE | Marks an entity template as deleted | 204 | xml, json  | JSON | 
 
     /templates/<name>/<source>/<version>[.<format>]
 
