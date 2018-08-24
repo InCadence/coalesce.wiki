@@ -134,8 +134,8 @@ For both the PUT (create) and POST (update) operations, the data block should co
 | Method | Action | Status Code | Format Endpoints | Default Format | 
 | --- | --- | --- | --- | --- |
 | GET | Retrieves Entity template | 200 | xml, json | JSON | 
-| PUT | Registers Entity template that has already been saved | 204 | | | 
-| POST | Saves Entity template | 204 | xml, json  | JSON | 
+| PUT | Registers Entity template that has already been saved | 200 | | | 
+| POST | Saves Entity template | 200 | xml, json  | JSON | 
 
     /templates/<name>/<source>/<version>[.<format>]
 
@@ -180,7 +180,7 @@ For both the PUT (create) and POST (update) operations, the data block should co
 | Method | Action | Status Code | Format | 
 | --- | --- | --- | --- |
 | GET | Gets all the properties and their values | 200 | JSON| 
-| POST| Gets multiple (Passed in as an array) property's values | 204 | JSON| 
+| POST| Gets multiple (Passed in as an array) property's values | 200 | JSON| 
 | PUT| Sets multiple properties | 204 | JSON| 
 
     /property/<name>
