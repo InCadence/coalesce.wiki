@@ -17,7 +17,7 @@ For example:
 It's also possible to link the Docker image to the local Maven repository, for testing new code.  To do so, add:
 
     -v ~/.m2/repository:/opt/karaf/system
-Thus, the new command will look something like this:
+Thus, the command will look something like this:
 
     docker run -v ~/.m2/repository:/opt/karaf/system --name coalesce -p 127.0.0.1:8181:8181 -p 127.0.0.1:8101:8101 192.168.11.3:8082/coalesce-karaf:0.0.29-SNAPSHOT
 If the docker container already exists, you can omit the name and image location:
