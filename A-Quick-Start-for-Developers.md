@@ -20,9 +20,9 @@ It's also possible to link the Docker image to the local Maven repository, for t
 Thus, the command will look something like this:
 
     docker run -v ~/.m2/repository:/opt/karaf/system --name coalesce -p 127.0.0.1:8181:8181 -p 127.0.0.1:8101:8101 192.168.11.3:8082/coalesce-karaf:0.0.29-SNAPSHOT
-If the docker container already exists, you can omit the name and image location:
+If the docker container already exists, you can omit the image location:
 
-    docker run -v ~/.m2/repository:/opt/karaf/system -p 127.0.0.1:8181:8181 -p 127.0.0.1:8101:8101
+    docker run -v ~/.m2/repository:/opt/karaf/system --name coalesce -p 127.0.0.1:8181:8181 -p 127.0.0.1:8101:8101
 On Windows, making the link to the repository work requires changing the "Shared Drives" setting in Docker, so that the drive holding the repo is shared.
 
 Once the container has been installed on a machine, it can be run normally by name in Docker:
