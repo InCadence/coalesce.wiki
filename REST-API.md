@@ -99,14 +99,19 @@ These are operators are a subset of the most commonly used [OGC search operators
 
     /entity/<key>[.<format>]
 
-For both the PUT (create) and POST (update) operations, the data block should consist of a JSON or XML representation of the entity in question.  If a partial entity is uploaded (for example, an entity with records missing some fields, or with a recordset missing some records), the server will fill in empty attributes with default or null values (for a create) or with the values of the existing entity (for update).
-
 | Method | Action | Status Code | Format Endpoints | Default Format | 
 | --- | --- | --- | --- | --- |
 | GET | Retrieves an entity in the specified format. | 200 | xml, json | JSON | 
+| DELETE | Marks an entity as deleted | 204 | | | 
+
+    /entity[.<format>]
+
+For both the PUT (create) and POST (update) operations, the data block should consist of a JSON or XML representation of the entity in question.  If a partial entity is uploaded (for example, an entity with records missing some fields, or with a recordset missing some records), the server will fill in empty attributes with default or null values (for a create) or with the values of the existing entity (for update).  The entity key (UUID) should be supplied within the JSON or XML string; if a key is omitted, the server assigns a randomly generated one.  In a POST operation, if an entity with the same key already exists, the server replaces the old data with the newly uploaded data.
+
+| Method | Action | Status Code | Format Endpoints | Default Format | 
+| --- | --- | --- | --- | --- |
 | PUT | Creates a new entity | 204 | xml, json  | JSON | 
 | POST | Updates an existing entity | 204 | xml, json  | JSON | 
-| DELETE | Marks an entity as deleted | 204 | | | 
 
 ## Configuration
 
@@ -123,20 +128,22 @@ For both the PUT (create) and POST (update) operations, the data block should co
 
 ## Endpoints
 
-    /templates
-
-| Method | Action | Status Code | Format | 
-| --- | --- | --- | --- | 
-| GET | Retrieves a list of registered templates | 200 | JSON | 
-
     /templates/<key>[.<format>]
 
 | Method | Action | Status Code | Format Endpoints | Default Format | 
 | --- | --- | --- | --- | --- |
 | GET | Retrieves an entity template | 200 | xml, json | JSON | 
+| DELETE | Marks an entity template as deleted | 204 | xml, json  | JSON | 
+
+    /templates
+
+For a PUT operations, the template key (UUID) is generated automatically by the server, as a hash of the template's name, source, and version.
+
+| Method | Action | Status Code | Format | 
+| --- | --- | --- | --- | 
+| GET | Retrieves a list of registered templates | 200 | JSON | 
 | PUT | Registers an entity template that has already been saved | 200 | | | 
 | POST | Saves an entity template | 200 | xml, json  | JSON | 
-| DELETE | Marks an entity template as deleted | 204 | xml, json  | JSON | 
 
     /templates/<name>/<source>/<version>[.<format>]
 
