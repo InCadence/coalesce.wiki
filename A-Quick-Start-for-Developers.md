@@ -14,9 +14,11 @@ Pull the Coalesce image from Nexus server and build a container:
 For example:
 
     docker run --name coalesce -p 127.0.0.1:8181:8181 -p 127.0.0.1:8101:8101 192.168.11.3:8082/coalesce-karaf:0.0.29-SNAPSHOT
-To boot a Docker image using the local Maven repository, for Maven testing:
+It's also possible to link the Docker image to the local Maven repository, for testing new code:
 
     docker run -v ~/.m2/repository:/opt/karaf/system -p 127.0.0.1:8181:8181 -p 127.0.0.1:8101:8101 <nexusIP>:<port>/coalesce-karaf:<version>
+On Windows, making this work requires changing the "Shared Drives" setting in Docker, so that the drive holding the repo is shared.
+
 Once the container has been installed on a machine, it can be run normally by name in Docker:
 
     docker start coalesce
