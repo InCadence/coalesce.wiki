@@ -221,3 +221,23 @@ By default client side properties are stored in config/client.properties and you
         </property>
     </bean>
 
+# Linkage Data Controller
+
+## Endpoints
+
+    /linkage
+
+| Method | Action | Status Code | Format | 
+| --- | --- | --- | --- |
+| PUT| Sets multiple linkages | 204 | JSON| 
+| DELETE| marks multiple linkages for deletion | 204 | JSON | 
+
+    /linkage/<key>
+
+| Method | Action | Status Code | Format | 
+| --- | --- | --- | --- |
+| GET | Gets all linkages for an entity | 200 | JSON | 
+
+The first endpoint makes it possible to submit linkages in bulk jobs, and also allows the submission of bi-directional links (which Coalesce instantiates by creating links in each of the corresponding entities).  Both of the endpoints use a special format based on the Coalesce GraphLink class, which includes only a subset of the attributes in the linkage data model, with somewhat different names.  The PUT and DELETE methods accept an array of these linkages (which need not all have the same source entity), and the GET method returns a similar array.
+
+## Configuration
