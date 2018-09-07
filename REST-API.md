@@ -97,12 +97,6 @@ These operators are a subset of the most commonly used [OGC search operators](ht
 
 ## Endpoints
 
-    /entity/
-
-| Method | Action | Status Code | Format | 
-| --- | --- | --- | --- |
-| DELETE | Marks the list of entity keys as deleted | 204 | JSON | 
-
     /entity/<key>[.<format>]
 
 For both the PUT (create) and POST (update) operations, the data block should consist of a JSON or XML representation of the entity in question.  If a partial entity is uploaded (for example, an entity with records missing some fields, or with a recordset missing some records), the server will fill in empty attributes with default or null values (for a create) or with the values of the existing entity (for update).  The entity key (UUID) may be omitted from the JSON or XML object submitted to the server, but if the object includes a key, that key must match the key in the endpoint.  In a PUT operation, if an entity with the same key already exists, the server replaces the old data with the newly uploaded data.
@@ -113,6 +107,13 @@ For both the PUT (create) and POST (update) operations, the data block should co
 | GET | Retrieves an entity in the specified format. | 200 | /xml, /json | JSON | 
 | POST | Updates an existing entity | 204 | xml, json  | JSON | 
 | DELETE | Marks an entity as deleted | 204 | | | 
+
+    /entity/
+
+| Method | Action | Status Code | Format | 
+| --- | --- | --- | --- |
+| DELETE | Marks the list of entity keys as deleted | 204 | JSON | 
+
 
 ## Configuration
 
