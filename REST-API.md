@@ -240,4 +240,21 @@ By default client side properties are stored in config/client.properties and you
 
 The first endpoint makes it possible to submit linkages in bulk jobs, and also allows the submission of bi-directional links (which Coalesce instantiates by creating links in each of the corresponding entities).  Both of the endpoints use a special format based on the Coalesce GraphLink class, which includes only a subset of the attributes in the linkage data model, with somewhat different names.  The PUT and DELETE methods accept an array of these linkages (which need not all have the same source entity), and the GET method returns a similar array.
 
-## Configuration
+## Linkage Array Format
+
+    [
+        {
+             "source": <entity1 key>,
+             "target": <entity2 key>,
+             "label": "IsChildOf",
+             "type": "IS_CHILD_OF",
+             "isBiDirectional": false
+        },
+        {
+             "source": <entity3 key>,
+             "target": <entity4 key>,
+             "label": null,
+             "type": "UNDEFINED",
+             "isBiDirectional": true
+        }
+    ]
