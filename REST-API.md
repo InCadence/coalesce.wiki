@@ -99,9 +99,9 @@ These operators are a subset of the most commonly used [OGC search operators](ht
 
     /entity/
 
-| Method | Action | Status Code | Format Endpoints | Default Format | 
+| Method | Action | Status Code | Format | 
 | --- | --- | --- | --- | --- |
-| DELETE | Marks the list of entity keys as deleted | 204 | JSON | JSON | 
+| DELETE | Marks the list of entity keys as deleted | 204 | JSON | 
 
     /entity/<key>[.<format>]
 
