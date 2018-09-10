@@ -2,6 +2,8 @@ All of these endpoints are hosted behind the server bean, which defaults to the 
 
     /cxf/data
 
+Secondary persistors can be addressed directly by substituting an appropriate fragment for "data" in the endpoint:  e.g., "cxf/elastic" for an Elasticsearch persistor.
+
 Where a response format (JSON or XML) is supplied as part of the endpoint, it must be supplied in lowercase:  "/json" or "/xml".
 
 # Search
