@@ -1,7 +1,7 @@
 # Implementing Kubernetes with coalesce 
 
 ## Installs
-Make sure you have installed the latest version of kubernetes
+Make sure you have installed the latest version of kubernetes.
 If you want to run a local cluster you have two options: 
 ### Using Docker client
 * Open docker prefences
