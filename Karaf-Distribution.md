@@ -6,7 +6,7 @@
 
    https://nodejs.org/en/
 
-3. Build (Skip this if a tarball is provided)
+3. Build (Skip this if a tarball or Docker image is provided)
 
 <pre>
     cd {coalesce repo}/src/Coalesce.Bom
@@ -14,6 +14,8 @@
 </pre>
 
 If this is the first time compiling, it may fail on the dist profile.  Cd to coalesce/src/Coalesce.Dist and compile in that directory.  Subsequent compiles will be fine.
+
+### Run Local Instance
 
 4. Copy Tarball
 
@@ -40,6 +42,30 @@ If this is the first time compiling, it may fail on the dist profile.  Cd to coa
 <pre>
     ./coalesce/bin/client
 </pre>
+
+Or
+
+<pre>
+    ssh -p 8101 karaf@localhost
+    password: karaf
+</pre>
+
+### Run Docker Instance
+
+4. Run Image
+
+<pre>
+    docker run --name coalesce -p 127.0.0.1:8181:8181 -p 127.0.0.1:8101:8101 192.168.11.3:8082/coalesce-karaf:0.0.29-SNAPSHOT
+</pre>
+
+5. Connect
+
+<pre>
+    ssh -p 8101 karaf@localhost
+    password: karaf
+</pre>
+
+Refer to [Docker](https://github.com/InCadence/coalesce/wiki/Docker-Image) for more details about running as Docker.
 
 ## Configuration
 
