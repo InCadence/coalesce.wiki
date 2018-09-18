@@ -25,13 +25,13 @@ You can mount your local Maven repository so code changes are picked up when res
 
 You must: 
 1. On Windows, making the link to the repository work requires changing the "Shared Drives" setting in Docker, so that the drive holding the repo is shared.
-1. Don't have special characters in your password
+2. Don't have special characters in your password
 
 ## Useful Commands
 
 Once the container has been installed on a machine, it can be run normally by name in a command prompt. If you mounted your .m2 changes are picked up on a restart. 
 
-Start the container. Unless manually stops the contain will auto restart when Docker is started. 
+Start the container. Unless manually stopped the contain will auto restart when Docker is started. 
 
     docker start coalesce
 
