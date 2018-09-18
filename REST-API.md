@@ -156,9 +156,9 @@ For an update (PUT), the template representation _must_ include the entity UUID 
 
     /templates/<key>/register
 
-| Method | Action | Status Code | Formats | Default Format | 
-| --- | --- | --- | --- | --- |
-| PUT | Registers an entity template that has already been created | 204 | | | 
+| Method | Action | Status Code |
+| --- | --- | --- |
+| PUT | Registers an entity template that has already been created | 204 |
 
     /templates/<name>/<source>/<version>[/<format>]
 
