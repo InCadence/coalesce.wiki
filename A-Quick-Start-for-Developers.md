@@ -18,35 +18,24 @@ Update JAVA_HOME user variable with JDK location and Path environmental variable
 
 ## Obtain the Coalesce Binaries
   
-##### Nexus
+Clone this repository and run the following command from the root directory.
 
-Create a Nexus account.
+    mvn clean install -DskipTests
 
-Install the Apache Maven binary file:
+This will compile all the core libraries that define the data model. There are also two optional profiles that are excluded by default: 
 
-https://maven.apache.org/download.cgi
+| Profile Name | Description | Arguments |
+|--------|--------|-------------|
+| react | Contains the Coalesce front-ends written in React |
+| dist | Contains the projects that compile javadocs, karaf tarball, and the docker image |
 
-If in a Windows environment, make sure to update the Path environmental variable to include a path to the Apache Maven binary.
+Additional arguments can be added to skip phases.
 
-From the InCadence Coalesce code page, click the clone or download button.  Copy the URL and in command line/bash, run the "git clone" command with the copied url as parameter.
+| Argument | Description |
+|--------|--------|
+| -DskipNPM | Skips running npm version and install when compiling the react profile |
+| -DskipDocker | Skips building the docker image when compiling the dist profile |
 
-Some changes may need to be made in the .m2/settings.xml regarding Nexus server logins.
-
-Add the following repositories:
-
-    http://incadencenexus.incadencecorp.com:8081/nexus/content/repositories/releases
-    http://incadencenexus.incadencecorp.com:8081/nexus/content/repositories/snapshots
-    http://incadencenexus.incadencecorp.com:8081/nexus/content/repositories/thirdparty/
-
-##### No Access to Nexus
-
-Obtain the Coalesce tar ball (or compile the source code) and either extract to your local .m2 or import it into a local repository such as Nexus or Artifactory. 
-
-## Test Compile of Coalesce
-
-In the cloned repo directory, cd to Coalesce.Bom directory and run "mvn clean install -DskipTests".
-
-The compile can fail due to the Java Heap being out of memory.  It may be necessary to increase heap size via MAVEN_OPTS environmental variables.
 
 ## Create New Maven Project
 
