@@ -1,37 +1,8 @@
 # How to Add Coalesce to your Java Project
 
-## Coalesce For Docker 
+## Coalesce Server
 
-To build the Coalesce Karaf server, use the following commands to pull and run the image.
-
-If your Nexus server does not use HTTPS you will have to add an insecure registry to your Docker daemon. Open Docker preferences, navigate to daemon settings, and add insecure registry as nexusIP:port. To verify configuration, run: 
-
-    docker login nexusip:port
-
-Pull the Coalesce image from Nexus server and build a container:
-
-    docker run --name coalesce -p 127.0.0.1:8181:8181 -p 127.0.0.1:8101:8101 <image_location>
-For example:
-
-    docker run --name coalesce -p 127.0.0.1:8181:8181 -p 127.0.0.1:8101:8101 192.168.11.3:8082/coalesce-karaf:0.0.29-SNAPSHOT
-It's also possible to link the Docker image to the local Maven repository, for testing new code.*  To do so, add:
-
-    -v ~/.m2/repository:/opt/karaf/system
-Thus, the command will look something like this:
-
-    docker run -v ~/.m2/repository:/opt/karaf/system --name coalesce -p 127.0.0.1:8181:8181 -p 127.0.0.1:8101:8101 192.168.11.3:8082/coalesce-karaf:0.0.29-SNAPSHOT
-If the Docker image already exists locally, you can use the name of that image:
-
-    docker run -v ~/.m2/repository:/opt/karaf/system --name coalesce -p 127.0.0.1:8181:8181 -p 127.0.0.1:8101:8101 coalesce
-On Windows, making the link to the repository work requires changing the "Shared Drives" setting in Docker, so that the drive holding the repo is shared.
-
-*At present, the linking functionality does not work as intended.
-
-Once the container has been installed on a machine, it can be run normally by name in Docker:
-
-    docker start coalesce
-
-    docker stop coalesce
+Refer to [Karaf Distribution](https://github.com/InCadence/coalesce/wiki/Karaf-Distribution) on how to compile and run a Coalesce server which exposes the [REST API](https://github.com/InCadence/coalesce/wiki/REST-API).
 
 ## Install Eclipse or another IDE for Java
 
