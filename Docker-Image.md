@@ -1,17 +1,23 @@
-To run the Coalesce Karaf server, use the following commands to pull and run the image.
+## Pulling Image from Nexus
 
-If your Nexus server does not use HTTPS you will have to add an insecure registry to your Docker daemon. Open Docker preferences, navigate to daemon settings, and add insecure registry as nexusIP:port. To verify configuration, run: 
+If the Nexus server your logging into does not support HTTPS you will have to add an insecure registry to your Docker daemon. Open Docker preferences, navigate to daemon settings, and add insecure registry as nexusIP:port. To verify configuration, run: 
 
     docker login nexusip:port
 
-Pull the Coalesce image from Nexus server and build a container:
+## Building Image Locally
+
+Please refer to [Karaf Distribution](https://github.com/InCadence/coalesce/wiki/Karaf-Distribution).
+
+## Running Image
+
+You will need to map ports 8181 for http access and 8101 for ssh. You can start a Coalesce image with the following command.
 
     docker run --name coalesce -p 127.0.0.1:8181:8181 -p 127.0.0.1:8101:8101 <image_name>
 For example:
 
     docker run --name coalesce -p 127.0.0.1:8181:8181 -p 127.0.0.1:8101:8101 192.168.11.3:8082/coalesce-karaf:0.0.29-SNAPSHOT
 
-### Mounting Local Maven Repository
+## Mounting Local Maven Repository
 
 You can mount your local Maven repository so code changes are picked up when restarting by adding the -v argument like so:
 
@@ -21,10 +27,22 @@ You must:
 1. On Windows, making the link to the repository work requires changing the "Shared Drives" setting in Docker, so that the drive holding the repo is shared.
 1. Don't have special characters in your password
 
-Once the container has been installed on a machine, it can be run normally by name in Docker and if you mounted your .m2 changes can be picked up on restart:
+## Useful Commands
+
+Once the container has been installed on a machine, it can be run normally by name in a command prompt. If you mounted your .m2 changes are picked up on a restart. 
+
+Start the container. Unless manually stops the contain will auto restart when Docker is started. 
 
     docker start coalesce
 
+Stops the container.
+
     docker stop coalesce
 
+Restarts the container. Use to pick up local changes if you have mounted your .m2. 
+
     docker restart coalesce
+
+Opens a bash prompt within the container. Karaf is installed at /opt/karaf.
+
+    winpty docker exec -it coalesce bash
