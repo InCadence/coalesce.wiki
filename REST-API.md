@@ -150,10 +150,15 @@ For an update (PUT), the template representation _must_ include the entity UUID 
 
 | Method | Action | Status Code | Formats | Default Format | 
 | --- | --- | --- | --- | --- |
-| PUT | Registers an entity template that has already been created | 204 | | | 
 | GET | Retrieves an entity template | 200 | xml, json | JSON | 
 | POST | Updates an entity template | 204 | xml, json  | JSON | 
 | DELETE | Marks an entity template as deleted | 204 | xml, json  | JSON | 
+
+    /templates/<key>/register
+
+| Method | Action | Status Code | Formats | Default Format | 
+| --- | --- | --- | --- | --- |
+| PUT | Registers an entity template that has already been created | 204 | | | 
 
     /templates/<name>/<source>/<version>[/<format>]
 
