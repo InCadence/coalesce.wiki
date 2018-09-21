@@ -16,7 +16,19 @@ Bear in mind, Spring Tools expects 32bit JDK.
 
 Update JAVA_HOME user variable with JDK location and Path environmental variable with JRE location.
 
-## Obtain the Coalesce Binaries
+## Obtain Coalesce Binaries
+
+### Nexus
+
+Add he following repository information to your POM file. 
+
+        <repository>
+            <id>incadence</id>
+            <name>InCadence Repo</name>
+            <url>http://incadencenexus.incadencecorp.com:8081/nexus/content/groups/public/</url>
+        </repository>
+
+### Building
   
 Clone this repository and run the following command from the root directory.
 
