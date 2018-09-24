@@ -15,7 +15,7 @@ The Plug-in requires the following set-up in your the pom of your project.
         <dependencies>
             <dependency>
                 <groupId>[your persister groupId]</groupId>
-                <artifactId>[your persister artifactId</artifactId>
+                <artifactId>[your persister artifactId]</artifactId>
                 <version>[your persister ${project.version}]</version>
             </dependency>
         </dependencies>
@@ -32,3 +32,23 @@ The Plug-in requires the following set-up in your the pom of your project.
         </executions>
     </plugin>
  
+Example using the file persister: 
+
+            <plugin>
+                <groupId>com.incadencecorp.coalesce.plugins</groupId>
+                <artifactId>template2java-maven-plugin</artifactId>
+                <version>${coalesce.version}</version>
+                <configuration>
+                    <filePersistorName>com.incadencecorp.coalesce.framework.persistance.FilePersistorImpl</filePersistorName>
+                    <outputDir>${project.basedir}/src/main/java</outputDir>
+                </configuration>
+                <executions>
+                    <execution>
+                        <phase>generate-sources</phase>
+                        <goals>
+                            <goal>generate</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
