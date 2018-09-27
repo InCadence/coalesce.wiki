@@ -49,3 +49,7 @@ This implementation connects to a Accumulo datastore.
 
     accumulo shell -u <username> -p '<password>'
     deletetable -f -p Coalesce.*
+
+## Restart a Dead Tablet Server
+
+    systemctl start accumulo-tserver
