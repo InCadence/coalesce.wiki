@@ -215,14 +215,16 @@ The first endpoint makes it possible to submit linkages in bulk jobs, and also a
              "target": <entity2 key>,
              "label": "IsChildOf",
              "type": "IS_CHILD_OF",
-             "isBiDirectional": false
+             "isBiDirectional": false,
+             "status": "ACTIVE",
         },
         {
              "source": <entity3 key>,
              "target": <entity4 key>,
              "label": null,
              "type": "UNDEFINED",
-             "isBiDirectional": true
+             "isBiDirectional": true,
+             "status": "ACTIVE",
         }
     ]
 
