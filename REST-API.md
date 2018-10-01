@@ -216,7 +216,7 @@ The first endpoint makes it possible to submit linkages in bulk jobs, and also a
              "label": "IsChildOf",
              "type": "IS_CHILD_OF",
              "isBiDirectional": false,
-             "status": "ACTIVE",
+             "status": "ACTIVE"
         },
         {
              "source": <entity3 key>,
@@ -224,7 +224,7 @@ The first endpoint makes it possible to submit linkages in bulk jobs, and also a
              "label": null,
              "type": "UNDEFINED",
              "isBiDirectional": true,
-             "status": "ACTIVE",
+             "status": "ACTIVE"
         }
     ]
 
