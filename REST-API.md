@@ -207,7 +207,7 @@ For some persistors (e.g., the default Apache Derby), deleting templates is not 
 | --- | --- | --- | --- |
 | GET | Gets all linkages for an entity | 200 | JSON | 
 
-The first endpoint makes it possible to submit linkages in bulk jobs, and also allows the submission of bi-directional links (which Coalesce instantiates by creating links in each of the corresponding entities).  Both of the endpoints use a special format based on the Coalesce GraphLink class, which includes only a subset of the attributes in the linkage data model, with somewhat different names.  The PUT and DELETE methods accept an array of these linkages (which need not all have the same source entity), and the GET method returns a similar array.
+The first endpoint makes it possible to submit linkages in bulk jobs, and also allows the submission of bi-directional links (which Coalesce instantiates by creating links in each of the corresponding entities).  Both of the endpoints use a special format based on the Coalesce GraphLink class, which includes only a subset of the attributes in the linkage data model, with somewhat different names; "source", "target", and "isBiDirectional" are mandatory attributes, "label" is optional, and "status" is set by the server (but can also be changed through the API).  The PUT and DELETE methods accept an array of these linkages (which need not all have the same source entity), and the GET method returns a similar array.
 
 ## Linkage Array Format
 
