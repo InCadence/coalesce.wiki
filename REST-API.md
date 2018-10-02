@@ -33,7 +33,7 @@ Search operators must always be written in upper camelcase, while group operator
             "CoalesceEntity.name"
         ],
         "group":{
-            "operator":"OR",
+            "operator":"AND",
             "criteria":[
                 {
                     "recordset": "coalesceentity",
@@ -74,8 +74,8 @@ Search operators must always be written in upper camelcase, while group operator
 
 | Operator | Function | 
 | --- | --- |
-| AND | Finds equal results in separate queries | 
-| OR | Finds values that are in either query | 
+| AND | Finds values that match all of multiple queries | 
+| OR | Finds values that match any of multiple query | 
 
 ## Search Criteria Operators
 
