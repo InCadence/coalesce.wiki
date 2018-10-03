@@ -27,13 +27,23 @@ Search operators must always be written in upper camelcase, while group operator
 ## Search Query Data Format
 
     {
-        "pageSize":200,
-        "pageNumber":1,
-        "propertyNames":[
+        "pageSize": 200,
+        "pageNumber": 1,
+        "sortBy": [
+            {
+                "propertyName": "documentdb.documentdate", 
+                "sortOrder": "ASC"
+            {,
+            {
+                "propertyName": "documentdb.documentlength",
+                "sortOrder": "DESC"
+            }
+        ],
+        "propertyNames": [
             "CoalesceEntity.name"
         ],
         "group":{
-            "operator":"AND",
+            "operator": "AND",
             "criteria":[
                 {
                     "recordset": "coalesceentity",
@@ -43,13 +53,13 @@ Search operators must always be written in upper camelcase, while group operator
                     "matchCase": false
                 }
             ],
-            "groups":[
+            "groups": [
                 {
                     "operator": "AND", 
-                    "criteria":[
+                    "criteria": [
                         {
                             "recordset": "documentdb",
-                            "field": "documentttitle",
+                            "field": "documenttitle",
                             "operator": "EqualTo",
                             "value": "great expectations",
                             "matchCase": false,
