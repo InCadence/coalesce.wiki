@@ -24,7 +24,7 @@ Search operators must always be written in upper camelcase, while group operator
 |--------|--------|-------------|----------------|
 | POST | Sends data containing request to the server | 200 | JSON |
 
-## Search Data Format
+## Search Query Data Format
 
     {
         "pageSize":200,
