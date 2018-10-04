@@ -15,7 +15,7 @@ You will need to map ports 8181 for http access and 8101 for ssh. You can start 
     docker run --name coalesce -p 127.0.0.1:8181:8181 -p 127.0.0.1:8101:8101 <image_name>
 For example:
 
-    docker run --name coalesce -p 127.0.0.1:8181:8181 -p 127.0.0.1:8101:8101 192.168.11.3:8083/coalesce-karaf:0.0.30
+    docker run --name coalesce -p 127.0.0.1:8181:8181 -p 127.0.0.1:8101:8101 192.168.11.3:8083/coalesce-karaf:0.0.30-SNAPSHOT
 
 ## Mounting Local Maven Repository
 
