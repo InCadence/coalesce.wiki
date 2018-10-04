@@ -22,6 +22,9 @@ For example:
 You can mount your local Maven repository so code changes are picked up when restarting by adding the -v argument like so:
 
     -v ~/.m2/repository:/opt/karaf/system
+You may need to gives the absolute path to the directory in question, e.g.:
+
+    -v C:/Users/myusername/.m2/repository:/opt/karaf/system
 
 You must: 
 1. On Windows, making the link to the repository work requires changing the "Shared Drives" setting in Docker, so that the drive holding the repo is shared.
