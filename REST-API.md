@@ -243,6 +243,39 @@ The PUT and DELETE methods accept an array of these linkages (which need not all
         }
     ]
 
+## Linkage Types
+
+| Type |
+| --- |
+| UNDEFINED |
+| IS_CHILD_OF |
+| IS_PARENT_OF |
+| CREATED |
+| WAS_CREATED_BY |
+| HAS_MEMBER |
+| IS_A_MEMBER_OF |
+| HAS_PARTICIPANT |
+| IS_A_PARTICIPANT_OF |
+| IS_WATCHING |
+| IS_BEING_WATCHED_BY |
+| IS_A_PEER_OF |
+| IS_OWNED_BY |
+| HAS_OWNERSHIP_OF |
+| IS_USED_BY |
+| HAS_USE_OF |
+| SUCCESSOR |
+| PREDECESSOR |
+| CROSS_DOMAIN_SOURCE |
+| CROSS_DOMAIN_TARGET |
+| IS_INPUT_PARAMETER_TO |
+| HAS_INPUT_PARAMETER_OF |
+| IS_INPUT_TO |
+| HAS_INPUT_OF |
+| IS_OUTPUT_TO |
+| HAS_OUTPUT_OF |
+| IS_PRODUCT_OF |
+| HAS_PRODUCT |
+
 # Property Data Controller
 
 ## Endpoints
