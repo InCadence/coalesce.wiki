@@ -88,7 +88,15 @@ After a successful scan it records the start time of that scan and sequential sc
 | com.incadencecorp.scanner.window | Integer | 0 | Number of X since the last scan to confine the scanner to a duration. 0 = use after filter instead of duration. |
 | com.incadencecorp.scanner.window.units | TimeUnit | DAYS | Units of the specified window parameter |
 | com.incadencecorp.scanner.max| Integer | 200 | Max results / scan. Last scan date will be based off the results. |
-| com.incadencecorp.scanner.pattern | String | null | Format of the last modified timestamp being read from the database. (ex: Derby = yyyy-MM-dd HH:mm:ss.S, Accumulo = EEE MMM dd HH:mm:ss 'GMT' yyyy) |
+
+You will need to add Coalesce.Helper.Time.Formats to coalesce.properties: 
+
+| DB | Format | 
+| --- | --- | 
+| Derby | yyyy-MM-dd HH:mm:ss.S | 
+| Accumlo | EEE MMM dd HH:mm:ss 'GMT' yyyy |   
+
+    Coalesce.Helper.Time.Formats=yyyy-MM-dd HH:mm:ss.S,EEE MMM dd HH:mm:ss 'GMT' yyyy
 
 ##### Example
 
@@ -101,7 +109,6 @@ After a successful scan it records the start time of that scan and sequential sc
                 <entry key="com.incadencecorp.scanners.lastscan" value="2017-11-01T20:20:32.111+00:00" />
                 <entry key="com.incadencecorp.scanners.days" value="1" />
                 <entry key="com.incadencecorp.scanners.max" value="50" />
-                <entry key="com.incadencecorp.scanners.pattern" value="EEE MMM dd HH:mm:ss 'GMT' yyyy" />
             </map>
         </property>
     </bean>
