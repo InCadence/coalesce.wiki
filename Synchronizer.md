@@ -142,4 +142,19 @@ Another trick if you want to filter the objects being transferred you can use th
         </argument>
     </bean>
 
+## Docker Example
 
+1.  docker run --name coalesce -p 127.0.0.1:8181:8181 -p 127.0.0.1:8101:8101 192.168.11.3:8083/coalesce-karaf:0.0.31-SNAPSHOT
+1. docker run --name coalesce2 -p 0.0.0.0:8282:8181 -p 127.0.0.1:8102:8101 192.168.11.3:8083/coalesce-karaf:0.0.31-SNAPSHOT
+1. Optn http://localhost:8181/manager
+1. Load Syncrhonizer.xml
+1. Select RESTPersisterImpl
+1. Click Edit
+1. Change Localhost to your local IP
+1. Click Save
+1. Open http://localhost:8181/entityeditor/
+1. Create new entity
+1. Click Save and copy the key
+1. Wait about a minute
+1. Open http://localhost:8282/entityeditor/
+1. Load the key
