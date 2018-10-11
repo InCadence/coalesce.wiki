@@ -35,7 +35,7 @@ This implementation looks for matches to the CQL which is either passed in as a 
 
 ##### Example
 
-    <bean class="com.incadencecorp.coalesce.synchronizer.service.scanners.AfterLastModifiedScanImpl" init-method="setup">
+    <bean class="com.incadencecorp.coalesce.synchronizer.service.scanners.CQLScanImpl" init-method="setup">
         <property name="name" value="CQL Scan" />
         <property name="source" ref="persister" />
         <property name="properties">
