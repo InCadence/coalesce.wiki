@@ -1,3 +1,5 @@
+## Starting in Docker
+
 1. /src/Coalesce.NiFi/kylo_docker
 1. docker build -t kylo .
 1. docker network create estest
