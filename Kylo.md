@@ -8,7 +8,7 @@
 1. http://localhost:8400 (username: dladmin password: thinkbig)
 
 The NiFi processors are to be built with `mvn clean install` and the .nar files that 
-are generatred (found in processor_dir/processor-name-nar/target/processor-name-nar-version.nar)
+are generatred (file is processor_dir/processor-name-nar/target/processor-name-nar-version.nar)
 must be placed in the directory /src/Coalesce.NiFi/kylo_docker/scripts
 They will then be copied into the directory /opt/nifi/current/lib.
 
