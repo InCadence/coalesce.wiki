@@ -39,6 +39,7 @@ This will compile all the core libraries that define the data model. There are a
 | Profile Name | Description | Arguments |
 |--------|--------|-------------|
 | react | Contains the Coalesce front-ends written in React |
+| bundles | Contains OSGi packaged third party dependencies |
 | dist | Contains the projects that compile javadocs, karaf tarball, and the docker image |
 
 Additional arguments can be added to skip phases.
