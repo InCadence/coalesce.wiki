@@ -17,7 +17,7 @@ All requests for a search can be made to this endpoint (the "simple" search endp
 
 Numerical and boolean values can be entered as either the appropriate type or as strings; this applies to all fields in the request object.  However, multiple search values (for example, as required by the "Between" operator) _must_ be entered as a single string, and separated by a space.
 
-For basic entity fields (that is, the default fields of CoalesceEntity objects, such as "name" and "dateCreated", as opposed to the fields within recordsets), use "coalesceEntity" as the recordset name.
+For basic entity fields (that is, the default fields of CoalesceEntity objects, such as "name" and "datecreated", as opposed to the fields within recordsets), use "coalesceEntity" as the recordset name.  (Note, though, that the default Derby persistor may not accept the prefixed "coalesceEntity"--in this case, use the field name by itself.)
 
 The default value of "matchCase" is `true`, but some persistors and fields do not respect the value of "matchCase", and searches on these persistors/fields may be either case-sensitive or case-insensitive.  (At some point in the future, the API will provide documentation of these differing capabilities.)  Note that "matchCase" applies only to the search value(s).  Search operators and sort order must always be written in upper camelcase, while group operators are case-insensitive.  Recordset and field/property names are passed through to the underlying persistor(s) without parsing; for most persistors, these values will be case-insensitive.
 
