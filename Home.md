@@ -2,6 +2,7 @@
 
 ## Table of Contents
 
+* For more details on Coalesce Read the white paper
 * To Download and Run the Coalesce Server, see the [[Karaf Distribution]] page.
 * To integrate Coalesce into your application, see the [[Quick Start for Developers]] page.
 * To generate java source code for your Coalesce entities, see the [[Template2Java]] page. </br>  
