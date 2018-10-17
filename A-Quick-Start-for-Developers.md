@@ -1,24 +1,34 @@
 # How to Add Coalesce to your Java Project
 
-## Coalesce Server
+## Running Coalesce Server
 
-Refer to [Karaf Distribution](https://github.com/InCadence/coalesce/wiki/Karaf-Distribution) on how to compile and run a Coalesce server which exposes the [REST API](https://github.com/InCadence/coalesce/wiki/REST-API).
+Refer to 
+* [Karaf Distribution](https://github.com/InCadence/coalesce/wiki/Karaf-Distribution) for compiling the code
+* or [Docker Image](https://github.com/InCadence/coalesce/wiki/Docker-Image) for using an existing image
 
-## Install Eclipse or another IDE for Java
+for exposing the [REST API](https://github.com/InCadence/coalesce/wiki/REST-API).
 
-https://spring.io/tools/sts
+## Install Intellij or another IDE for Java
 
-The Spring Tools extraction may fail due to the path name being too long.  The default target folder is very long, so it may be necessary to play around with and reduce the length or location of the extraction.
+https://www.jetbrains.com/idea/
+
+## Install JDK
 
 http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html 
 
-Bear in mind, Spring Tools expects 32bit JDK.
-
 Update JAVA_HOME user variable with JDK location and Path environmental variable with JRE location.
+
+## Install Maven
+
+https://maven.apache.org/download.cgi
 
 ## Obtain Coalesce Binaries
 
-### Nexus
+#### Download
+
+http://incadencenexus.incadencecorp.com:8081/nexus/#nexus-search;quick~coalesce-karaf-dist
+
+#### Using Maven
 
 Add he following repository information to your POM file. 
 
@@ -28,7 +38,7 @@ Add he following repository information to your POM file.
             <url>http://incadencenexus.incadencecorp.com:8081/nexus/content/groups/public/</url>
         </repository>
 
-### Building
+#### Building
   
 Clone this repository and run the following command from the root directory.
 
