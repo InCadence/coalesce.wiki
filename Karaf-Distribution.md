@@ -54,7 +54,7 @@ Or
 4. Run Image
 
 <pre>
-    docker run --name coalesce -p 127.0.0.1:8181:8181 -p 127.0.0.1:8101:8101 192.168.11.3:8082/coalesce-karaf:0.0.31
+    docker run --name coalesce -p 127.0.0.1:8181:8181 -p 127.0.0.1:8101:8101 incadencecorp/coalesce-karaf:0.0.31
 </pre>
 
 5. Connect
