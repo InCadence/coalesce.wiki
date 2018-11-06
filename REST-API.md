@@ -152,7 +152,7 @@ In a create operation (POST), the server generates the template key as a hash of
 
 | Method | Action | Status Code | Formats | Default Format | 
 | --- | --- | --- | --- | --- |
-| PUT | Creates a new entity template | 200 | xml, json  | JSON | 
+| POST | Creates a new entity template | 200 | xml, json  | JSON | 
 | GET | Retrieves a list of registered templates | 200 | json | JSON | 
 
     /templates/<key>[/<format>]
