@@ -19,7 +19,7 @@ Numerical and boolean values can be entered as either the appropriate type or as
 
 For basic entity fields (that is, the default fields of CoalesceEntity objects, such as "name" and "datecreated", as opposed to the fields within recordsets), use "coalesceEntity" as the recordset name.  (Note, though, that the default Derby persistor may not accept the prefixed "coalesceEntity"--in this case, use the field name by itself.)
 
-The default value of "matchCase" is `true`, but some persistors and fields do not respect the value of "matchCase", and searches on these persistors/fields may be either case-sensitive or case-insensitive.  (At some point in the future, the API will provide documentation of these differing capabilities.)  Note that "matchCase" applies only to the search value(s).  Search operators and sort order must always be written in upper camelcase, while group operators are case-insensitive.  Recordset and field/property names are passed through to the underlying persistor(s) without parsing; for most persistors, these values will be case-insensitive.
+The default value of "matchCase" is `true`, but some persistors and fields do not respect the value of "matchCase", and searches on these persistors/fields may be either case-sensitive or case-insensitive.  (At some point in the future, documentation will be provided for these differing capabilities.)  Note that "matchCase" applies only to the search value(s).  Search operators and sort order must always be written in upper camelcase, while group operators are case-insensitive.  Recordset and field/property names are passed through to the underlying persistor(s) without parsing; for most persistors, these values will be case-insensitive.
 
 | Method | Action | Status Code | Format | 
 |--------|--------|-------------|----------------|
@@ -106,7 +106,7 @@ The default value of "matchCase" is `true`, but some persistors and fields do no
 | BBOX | Checks for a field value within the bounding box specified as the search value | 1
 | NullCheck | Checks for null field values | 0
 
-These operators are a subset of the most commonly used [OGC search operators](http://docs.geotools.org/latest/javadocs/org/opengis/filter/FilterFactory2.html).  Some operators may not work with some persisters and/or field types.
+These operators are a subset of the most commonly used [OGC search operators](http://docs.geotools.org/latest/javadocs/org/opengis/filter/FilterFactory2.html).  Some operators may not work with some persistors and/or field types.
 
 # Entity Data Controller
 
