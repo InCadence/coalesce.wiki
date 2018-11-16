@@ -17,7 +17,7 @@ All requests for a search can be made to this endpoint (the "simple" search endp
 
 Numerical and boolean values can be entered as either the appropriate type or as strings; this applies to all fields in the request object.  However, multiple search values (for example, as required by the "Between" operator) _must_ be entered as a single string, and separated by a space.
 
-For basic entity fields (that is, the default fields of CoalesceEntity objects, such as "name" and "datecreated", as opposed to the fields within recordsets), use "coalesceEntity" as the recordset name.  (Note, though, that the default Derby persistor may not accept the prefixed "coalesceEntity"--in this case, use the field name by itself.)
+For basic entity fields (that is, the default fields of CoalesceEntity objects, such as "name" and "datecreated", as opposed to the fields within recordsets), use "coalesceEntity" as the recordset name.  (Note, though, that the default Derby persistor may not accept the prefixed "coalesceEntity"--in this case, use the field name by itself.)  The linkage table can also be searched, by using "CoalesceLinkange" as the recordset name.  Searching the linkage table actually provides a method of finding all the links originating from a given entity (field name "entity1Key") that's more efficient than using the [linkage API](#linkage-data-controller) to do the same.  In addition, it's possible to search the linkage table for _target_ entities with equal efficiency (making bi-directional links arguably superfluous). 
 
 The default value of "matchCase" is `true`, but some persistors and fields do not respect the value of "matchCase", and searches on these persistors/fields may be either case-sensitive or case-insensitive.  (At some point in the future, documentation will be provided for these differing capabilities.)  Note that "matchCase" applies only to the search value(s).  Search operators and sort order must always be written in upper camelcase, while group operators are case-insensitive.  Recordset and field/property names are passed through to the underlying persistor(s) without parsing; for most persistors, these values will be case-insensitive.
 
@@ -125,6 +125,8 @@ For a create (POST) operation, the data block should consist of a JSON or XML re
 
 For an update (PUT) operation, the data block should consist of a JSON or XML representation of the entity in question; this representation _must_ include the entity UUID key, which must match the key in the endpoint (this is a quality check, to help prevent accidental updates to the wrong entities).  If a partial entity is uploaded (for example, an entity with records missing some fields, or with a recordset missing some records), the server will fill in empty attributes with the values of the existing entity.
 
+Note that retrieving an entity via the entity API is not as efficient as using the [search API](#search)--especially if there's no need to retrieve all of the entity's fields.
+
 | Method | Action | Status Code | Formats | Default Format | 
 | --- | --- | --- | --- | --- |
 | GET | Retrieves an entity in the specified format. | 200 | xml, json | JSON | 
@@ -221,6 +223,8 @@ For some persistors (e.g., the default Apache Derby), deleting templates is not 
 The first endpoint makes it possible to submit linkages in bulk jobs, and also allows the submission of bi-directional links (which Coalesce instantiates by creating links in each of the corresponding entities).  Both of the endpoints use a special format based on the Coalesce GraphLink class, which includes only a subset of the attributes in the linkage data model, with somewhat different names; "source", "target", and "type" are mandatory attributes, "label" and "biDirectional" are optional, and "status" is set by the server (but can also be changed through the API).
 
 The PUT and DELETE methods accept an array of these linkages (which need not all have the same source entity), and the GET method returns a similar array.  If "biDirectional" is true, the server creates or deletes a reciprocal link (a bidirectional "IsChildOf" is reciprocated by an "IsParentOf", etc.).  Since the server creates two separate (unidirectional) links to instantiate a bidirectional link, there's no such thing as a bidirectional link stored within a Coalesce persistor, and therefore "biDirectional" is not included in links returned by the GET method.
+
+Note that retrieving an entity's linkages via the linkage API is not as efficient as using the [search API](#search) (with "CoalesceLinkage" as the recordset name and "entity1Key" as the search field); in addition, using the search API allows retrieval of unidirectional linkages by target (using "entity2Key").
 
 ## Linkage Array Format
 
