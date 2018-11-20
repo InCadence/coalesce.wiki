@@ -152,4 +152,9 @@ This implementation attempts to update entities that are out of date.
 
 This implementation will always throw an Exception for testing error handling.
 
+## [Delete Operation](DeleteOperation)
+
+This implementation deletes entities from the the target(s).
+
+
 
