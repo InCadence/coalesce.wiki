@@ -72,6 +72,13 @@ The default value of "matchCase" is `true`, but some persistors and fields do no
                             "operator": "Between",
                             "value": "100 200",
                             "matchCase": false
+                        },
+                        {
+                            "recordset": "documentdb",
+                            "field": "publicationlocation",
+                            "operator": "BBOX",
+                            "value": "POLYGON((10 10, 10 20, 20 10, 20 20))",
+                            "matchCase": false
                         }
                     ]
                 }
@@ -103,7 +110,7 @@ The default value of "matchCase" is `true`, but some persistors and fields do no
 | During | Checks for field values between two space-separated date-time values | 2
 | After | Checks for a field value after the specified date-time value | 1
 | Before | Checks for a field value before the specified date-time value | 1
-| BBOX | Checks for a field value within the bounding box defined by a [WKT geometric object](https://en.wikipedia.org/wiki/Well-known_text). Note that, regardless of the type or complexity of this geometric object, Coalesce projects it onto a rectangular bounding box | 1
+| BBOX | Checks for a field value within the bounding box defined by a [WKT geometric object](https://en.wikipedia.org/wiki/Well-known_text). Note that, regardless of the type or complexity of this geometric object, Coalesce projects it onto a rectangular bounding box oriented on the lat/long grid | 1
 | NullCheck | Checks for null field values | 0
 
 These operators are a subset of the most commonly used [OGC search operators](http://docs.geotools.org/latest/javadocs/org/opengis/filter/FilterFactory2.html).  Some operators may not work with some persistors and/or field types.
