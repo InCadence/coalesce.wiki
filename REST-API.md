@@ -8,6 +8,8 @@ Create operations always require a POST, while update operations always require 
 
 Where a response format (JSON or XML) is supplied as part of the endpoint, it must be supplied in lowercase:  "/json" or "/xml".
 
+_An important note:_  for retrieving data, the [search endpoint](#search) is much more efficient (that is, faster) than using read (GET) operations on the endpoints of specific data types, and is the preferred method.  This applies even for addressing records by their keys.
+
 # Search
 
 ## Endpoint
