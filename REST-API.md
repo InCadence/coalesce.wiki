@@ -15,9 +15,9 @@ _An important note:_  for retrieving data, the [search endpoint](#search) is muc
 ## Endpoint
     /cxf/data/search/complex
 
-All requests for a search can be made to this endpoint (the "simple" search endpoint is deprecated).  A search request must include a search query object ("group"), a "propertyNames" object (for the fields to be returned), and a "pageSize"; a "pageNumber" and a "sortBy" object are optional--see the [Search Request Data Format](#search-request-data-format) below for details.
+All requests for a search can be made to this endpoint (the "simple" search endpoint is deprecated), as POST operations.  A search query forms the data block of a search request, and must include a search filter object ("group"), a "propertyNames" object (for the fields to be returned), and a "pageSize"; a "pageNumber" and a "sortBy" object are optional--see the [Search Query Data Format](#search-request-data-format) below for details.
 
-The search query itself consists of one or more sets of "criteria", each with a target field, search operator ("EqualTo", "Like", "Between", etc.), and search value or values.  To negate the search operator in a given criteria set (and retrieve results that do _not_ match the search criteria), add the attribute "not" with a value of true.  Criteria sets are combined into "groups" joined by group operators ("AND", "OR"); search groups may be nested.
+The search filter object consists of one or more sets of "criteria", each with a target field, search operator ("EqualTo", "Like", "Between", etc.), and search value or values.  To negate the search operator in a given criteria set (and retrieve results that do _not_ match the search criteria), add the attribute "not" with a value of true.  Criteria sets are combined into "groups" joined by group operators ("AND", "OR"); search groups may be nested.
 
 Numerical and boolean values can be entered as either the appropriate type or as strings; this applies to all fields in the request object.  However, multiple search values (for example, as required by the "Between" operator) _must_ be entered as a single string, and separated by a space.
 
@@ -27,9 +27,9 @@ The default value of "matchCase" is `true`, but some persistors and fields do no
 
 | Method | Action | Status Code | Format | 
 |--------|--------|-------------|----------------|
-| POST | Sends data containing request to the server | 200 | JSON |
+| POST | Sends a search query to the server | 200 | JSON |
 
-## Search Request Data Format
+## Search Query Data Format
 
     {
         "pageSize": 200,
