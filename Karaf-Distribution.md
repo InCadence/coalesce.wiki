@@ -19,16 +19,19 @@ If this is the first time compiling, it may fail on the dist profile.  Cd to coa
 4. Copy Tarball
 
 <pre>
-    scp -i ~/BDP_key.pem ../Coalesce.Dist/coalesce-karaf-dist/target/coalesce-karaf-dist-*.tar.gz root@{Server}:~/.
+ http://incadencenexus.incadencecorp.com:8081/nexus/service/local/repositories/releases/content/com/incadencecorp/coalesce/dist/coalesce-karaf-dist/${VERSION}/coalesce-karaf-dist-${VERSION}.zip
 </pre>
 
 5. Extract 
 
 <pre>
-    ssh -i ~/BDP_key.pem root@{Server}
-    mkdir coalesce
-    tar -xf coalesce-karaf-dist-0.0.27-SNAPSHOT.tar.gz -C coalesce/.
+    tar -xf coalesce-karaf-dist-${VERSION}.tar.gz -C coalesce/.
 </pre>
+
+<pre>
+    unzip -q coalesce-karaf-dist-${VERSION}.zip -d coalesce
+</pre>
+
 
 6. Run
 
