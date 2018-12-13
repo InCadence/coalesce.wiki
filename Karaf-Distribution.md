@@ -23,6 +23,7 @@ If this is the first time compiling, it may fail on the dist profile.  Cd to coa
 </pre>
 
 [Download 0.0.32]( http://incadencenexus.incadencecorp.com:8081/nexus/service/local/repositories/releases/content/com/incadencecorp/coalesce/dist/coalesce-karaf-dist/0.0.32/coalesce-karaf-dist-0.0.32.zip)
+
 [Download 0.0.33]( http://incadencenexus.incadencecorp.com:8081/nexus/service/local/repositories/releases/content/com/incadencecorp/coalesce/dist/coalesce-karaf-dist/0.0.33/coalesce-karaf-dist-0.0.33.zip)
 
 5. Extract 
