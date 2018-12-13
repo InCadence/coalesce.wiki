@@ -25,13 +25,14 @@ If this is the first time compiling, it may fail on the dist profile.  Cd to coa
 5. Extract 
 
 <pre>
-    tar -xf coalesce-karaf-dist-${VERSION}.tar.gz -C coalesce/.
-</pre>
-
-<pre>
     unzip -q coalesce-karaf-dist-${VERSION}.zip -d coalesce
 </pre>
 
+or if you have tarball instead:
+
+<pre>
+    tar -xf coalesce-karaf-dist-${VERSION}.tar.gz -C coalesce/.
+</pre>
 
 6. Run
 
