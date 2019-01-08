@@ -179,7 +179,7 @@ For some persistors (e.g., the default Apache Derby), deleting templates is not 
 | Method | Action | Status Code | Formats | Default Format | 
 | --- | --- | --- | --- | --- |
 | GET | Retrieves an entity template | 200 | xml, json | JSON | 
-| POST | Updates an entity template | 204 | xml, json  | JSON | 
+| PUT | Updates an entity template | 204 | xml, json  | JSON | 
 | DELETE | Marks an entity template as deleted | 204 | xml, json  | JSON | 
 
     /templates/<key>/register
