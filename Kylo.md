@@ -12,6 +12,7 @@ are generatred (file is processor_dir/processor-name-nar/target/processor-name-n
 must be placed in the directory /src/Coalesce.NiFi/kylo_docker/scripts
 They will then be copied into the directory /opt/nifi/current/lib.
 
+     docker cp json-csv-nar-0.0.34-SNAPSHOT.nar <Container ID>:/opt/nifi/current/lib/.
 
 The Dockerfile also has links from which it downloads some files (links may die at some point): 
 * Apache Hive 2.1.1
