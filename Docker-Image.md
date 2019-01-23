@@ -1,6 +1,6 @@
 ## Pulling Image from Nexus
 
-If the Nexus server your logging into does not support HTTPS you will have to add an insecure registry to your Docker daemon. Open Docker preferences, navigate to daemon settings, and add insecure registry as nexusIP:port. To verify configuration, run: 
+If the Nexus server you're logging into does not support HTTPS you will have to add an insecure registry to your Docker daemon. Open Docker preferences, navigate to daemon settings, and add insecure registry as nexusIP:port. To verify configuration, run: 
 
     docker login nexusip:port
 
