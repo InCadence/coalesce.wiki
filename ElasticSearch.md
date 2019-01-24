@@ -73,4 +73,10 @@ List Indexes
 Delete Coalesce Indexes
 
     curl -X DELETE "localhost:9200/coalesce*"
+
+## Troubleshooting
+
+To turn up debugging add this to the log4j
+   
+    log4j.category.tracer=TRACE
     
