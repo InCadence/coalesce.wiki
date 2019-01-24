@@ -21,7 +21,7 @@ It is not possible to perform searches that include filters for multiple records
 
 The search filter object consists of one or more sets of "criteria", each with a target field, search operator ("EqualTo", "Like", "Between", etc.), and search value or values.  To negate the search operator in a given criteria set (and retrieve results that do _not_ match the search criteria), add the attribute "not" with a value of true.  Criteria sets are combined into "groups" joined by group operators ("AND", "OR"); search groups may be nested.
 
-Numerical and boolean values can be entered as either the appropriate type or as strings; this applies to all fields in the request object.  However, multiple search values (for example, as required by the "Between" operator) _must_ be entered as a single string, and separated by a space.
+Numerical and boolean values can be entered as either the appropriate type or as strings; this applies to all fields in the request object.  However, multiple search values (for example, as required by the "Between" operator) _should_ be entered as a JSON array (they may also be submitted as a single string, with space-separated values, but this input format is deprecated).
 
 For basic entity fields (that is, the default fields of CoalesceEntity objects, such as "name" and "datecreated", as opposed to the fields within recordsets), use "coalesceEntity" as the recordset name.  (Note, though, that the default Derby persistor may not accept the prefixed "coalesceEntity"--in this case, use the field name by itself.)  The linkage table can also be searched, by using "CoalesceLinkange" as the recordset name.  Searching the linkage table actually provides a method of finding all the links originating from a given entity (field name "entity1Key") that's more efficient than using the [linkage API](#linkage-data-controller) to do the same.  In addition, it's possible to search the linkage table for _target_ entities with equal efficiency (making bi-directional links arguably superfluous). 
 
@@ -76,7 +76,7 @@ The default value of "matchCase" is `true`, but some persistors and fields do no
                             "recordset": "documentdb",
                             "field": "pagecount",
                             "operator": "Between",
-                            "value": "100 200",
+                            "value": [100, 200],
                             "matchCase": false
                         },
                         {
