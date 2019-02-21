@@ -43,6 +43,19 @@ For running outside of Karaf you also have the following properties available wh
     <entry key="ssl.truststore" value="etc/pki/truststore.jks"/>
     <entry key="ssl.truststore.password" value=""/>
 
+## Index Configuration
+
+When registering templates you can override default settings by including [parameters](https://www.elastic.co/guide/en/elasticsearch/reference/5.4/indices-create-index.html) prefixed with <code>elastic.index.settings.default.</code> as an entry in the map passed into the constructor. Example: 
+
+
+    elastic.index.settings.default.number_of_shards=40
+    elastic.index.settings.default.number_of_replicas=2
+    elastic.index.settings.default.refresh_interval=1s
+
+
+
+
+
 ## Docker
 
 https://hub.docker.com/_/elasticsearch/
