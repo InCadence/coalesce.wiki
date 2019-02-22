@@ -39,15 +39,15 @@ This implementation connects to a Accumulo datastore.
 
 ### List Features
 
-    /opt/geomesa/bin/geomesa get-type-names -c CoalesceSearch -i oedl -z LocalDeveloper -u <username> -p <password>
+    /opt/geomesa/bin/geomesa get-type-names -c CoalesceSearch -i oedl -z zookeeper -u <username> -p <password>
 
 ### Describe Schema
 
-    /opt/geomesa/bin/geomesa describe-schema -c CoalesceSearch -i oedl -z LocalDeveloper -u <username> -p <password> -f coalesceentity
+    /opt/geomesa/bin/geomesa describe-schema -c CoalesceSearch -i oedl -z zookeeper -u <username> -p <password> -f coalesceentity
 
 ### Remove Schema
 
-    /opt/geomesa/bin/geomesa remove-schema -c CoalesceSearch -i LocalDev -z LocalDeveloper -u <username> -p <password> -f query
+    /opt/geomesa/bin/geomesa remove-schema -c CoalesceSearch -i oedl -z zookeeper -u <username> -p <password> -f query
 
 ### Drop Tables
 
