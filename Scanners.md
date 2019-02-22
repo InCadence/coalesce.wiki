@@ -30,8 +30,8 @@ This implementation looks for matches to the CQL which is either passed in as a 
 
 | Parameter | type | Default | Description | 
 | --- | --- | --- | --- |
-| com.incadencecorp.scanner.cql | String | 0 |  CQL String for filtering the results. |
-| com.incadencecorp.scanner.max| Integer | 0 |  Max results / scan. |
+| com.incadencecorp.scanners.cql | String | 0 |  CQL String for filtering the results. |
+| com.incadencecorp.scanners.max| Integer | 0 |  Max results / scan. |
 
 ##### Example
 
@@ -55,9 +55,9 @@ After a successful scan it records the start time of that scan and sequential sc
 
 | Parameter | type | Default | Description | 
 | --- | --- | --- | --- |
-| com.incadencecorp.scanner.cql | String | null |  CQL String for filtering the results. |
-| com.incadencecorp.scanner.lastscan | DateTime | null |  Last time the scan successfully completed. |
-| com.incadencecorp.scanner.window | Integer | 0 |  Number of days since the last scan to confine the scanner to a duration. 0 = infinite. |
+| com.incadencecorp.scanners.cql | String | null |  CQL String for filtering the results. |
+| com.incadencecorp.scanners.lastscan | DateTime | null |  Last time the scan successfully completed. |
+| com.incadencecorp.scanners.window | Integer | 0 |  Number of days since the last scan to confine the scanner to a duration. 0 = infinite. |
 
 ##### Example
 
@@ -83,11 +83,11 @@ After a successful scan it records the start time of that scan and sequential sc
 
 | Parameter | type | Default | Description | 
 | --- | --- | --- | --- |
-| com.incadencecorp.scanner.cql | String | null |  CQL String for filtering the results. |
-| com.incadencecorp.scanner.lastscan | DateTime | null |  Last time the scan successfully completed. |
-| com.incadencecorp.scanner.window | Integer | 0 | Number of X since the last scan to confine the scanner to a duration. 0 = use after filter instead of duration. |
-| com.incadencecorp.scanner.window.units | TimeUnit | DAYS | Units of the specified window parameter |
-| com.incadencecorp.scanner.max| Integer | 200 | Max results / scan. Last scan date will be based off the results. |
+| com.incadencecorp.scanners.cql | String | null |  CQL String for filtering the results. |
+| com.incadencecorp.scanners.lastscan | DateTime | null |  Last time the scan successfully completed. |
+| com.incadencecorp.scanners.window | Integer | 0 | Number of X since the last scan to confine the scanner to a duration. 0 = use after filter instead of duration. |
+| com.incadencecorp.scanners.window.units | TimeUnit | DAYS | Units of the specified window parameter |
+| com.incadencecorp.scanners.max| Integer | 200 | Max results / scan. Last scan date will be based off the results. |
 
 You will need to add Coalesce.Helper.Time.Formats to coalesce.properties: 
 
