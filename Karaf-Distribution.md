@@ -76,6 +76,12 @@ Refer to [Docker](https://github.com/InCadence/coalesce/wiki/Docker-Image) for m
 
 ## Configuration
 
+### Changing Default Ports
+
+    org.ops4j.pax.web.cfg:org.osgi.service.http.port = 8181
+    org.apache.karaf.shell.cfg:sshPort = 8101
+
+
 ### Installing as a Service
 
 Coming Soon
