@@ -21,7 +21,7 @@ For example:
 
 You can mount your local Maven repository so code changes are picked up when restarting by adding the -v argument like so:
 
-    -v ~/.m2/repository:/opt/karaf/system
+    -v "~/.m2/repository":"/opt/karaf/system"
 In Windows, you may need to specify the absolute path to the directory in question, e.g.:
 
     -v C:/Users/myusername/.m2/repository:/opt/karaf/system
