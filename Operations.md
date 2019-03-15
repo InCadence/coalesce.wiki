@@ -119,7 +119,7 @@ This implementation attempts to update entities that are out of date.
 
 <pre-formatted>
 
-    <bean class="com.incadencecorp.coalesce.synchronizer.service.operations.CopyOperationImpl" >
+    <bean class="com.incadencecorp.coalesce.synchronizer.service.operations.UpdateVersionOperationImpl" >
         <property name="name" value="Update Operation" />
         <property name="source" ref="..." />
         <property name="target">
