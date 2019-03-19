@@ -87,6 +87,12 @@ Delete Coalesce Indexes
 
     curl -X DELETE "localhost:9200/coalesce*"
 
+### Mass Ingest
+
+It is recommended to increase the refresh interval when doing a huge ingest. This can be done using this command: 
+
+    curl -XPUT https://localhost:9200/coalesce/_settings -H 'content-type: application/json' -d '{"index" : {"refresh_interval" : "60s"}}'
+
 ## Troubleshooting
 
 To turn up debugging add this to the log4j
