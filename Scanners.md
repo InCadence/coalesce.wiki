@@ -122,6 +122,8 @@ This implementation checks a directory for files that have been created where th
 | Parameter | type | Default | Description | 
 | --- | --- | --- | --- |
 | com.incadencecorp.directory | String | null | Specifies a directory the scanner can use. This can either be absolute "file:/..." or relative from System.getProperty("user.dir"). |
+| com.incadencecorp.scanners.max| Integer | 200 | Max results / scan. Last scan date will be based off the results. |
+
 
 ##### Example
 
@@ -130,6 +132,7 @@ This implementation checks a directory for files that have been created where th
         <property name="properties">
             <map>
                 <entry key="com.incadencecorp.directory" value="sync" />
+                <entry key="com.incadencecorp.scanners.max" value="50" />
             </map>
         </property>
     </bean>
