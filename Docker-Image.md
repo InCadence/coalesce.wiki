@@ -15,20 +15,23 @@ You will need to map ports 8181 for http access and 8101 for ssh. You can start 
     docker run --name coalesce -p 127.0.0.1:8181:8181 -p 127.0.0.1:8101:8101 <image_name>
 For example:
 
-    docker run --name coalesce -p 127.0.0.1:8181:8181 -p 127.0.0.1:8101:8101 incadencecorp/coalesce-karaf:0.0.31
+    docker run --name coalesce -p 127.0.0.1:8181:8181 -p 127.0.0.1:8101:8101 incadencecorp/coalesce-karaf:0.0.35
 
 ## Mounting Local Maven Repository
 
 You can mount your local Maven repository so code changes are picked up when restarting by adding the -v argument like so:
 
     -v "~/.m2/repository":"/opt/karaf/system"
-In Windows, you may need to specify the absolute path to the directory in question, e.g.:
 
-    -v C:/Users/myusername/.m2/repository:/opt/karaf/system
+You will also need to change the version being referenced: 
+
+1. winpty docker exec -it coalesce bash
+1. vi /opt/karaf/etc/org.apache.karaf.features.cfg
+1. Update the coalesce-feature version to the version you are debugging
 
 You must: 
 1. On Windows, making the link to the repository work requires changing the "Shared Drives" setting in Docker, so that the drive holding the repo is shared.
-2. Don't have special characters in your password
+1. Don't have special characters in your password
 
 ## Useful Commands
 
