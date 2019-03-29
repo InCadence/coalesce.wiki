@@ -91,7 +91,7 @@ Delete Coalesce Indexes
 
 It is recommended to increase the refresh interval when doing a huge ingest. This can be done using this command: 
 
-    curl -XPUT https://localhost:9200/coalesce/_settings -H 'content-type: application/json' -d '{"index" : {"refresh_interval" : "60s"}}'
+    curl -XPUT https://localhost:9200/coalesce/_settings -H 'content-type: application/json' -d '{"index" : {"refresh_interval" : "60s", "number_of_replicas" : 0}}'
 
 ## Troubleshooting
 
