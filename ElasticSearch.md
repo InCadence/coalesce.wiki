@@ -91,7 +91,9 @@ Delete Coalesce Indexes
 
 It is recommended to increase the refresh interval when doing a huge ingest. This can be done using this command: 
 
-    curl -XPUT https://localhost:9200/coalesce/_settings -H 'content-type: application/json' -d '{"index" : {"refresh_interval" : "60s", "number_of_replicas" : 0}}'
+    curl -XPUT https://localhost:9200/coalesce/_settings -H 'content-type: application/json' -d '{"index" : {"refresh_interval" : "-1", "number_of_replicas" : 0}}'
+
+https://www.elastic.co/guide/en/elasticsearch/reference/current/indices-update-settings.html
 
 ## Troubleshooting
 
