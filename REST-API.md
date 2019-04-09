@@ -114,7 +114,7 @@ The default value of "matchCase" is `true`, but some persistors and fields do no
 | Like | Finds field values similar to the search value | 1 
 | Between | Checks for field values in the range between two space-separated search values | 2
 | During | Checks for field values between two space-separated date-time values | 2
-| After | Checks for a field value after the specified date-time value | 1
+| After | Checks for a field value **_at the same time as or after_** the specified date-time value | 1
 | Before | Checks for a field value before the specified date-time value | 1
 | BBOX | Checks for a field value within the bounding box defined by a [WKT geometric object](https://en.wikipedia.org/wiki/Well-known_text). Note that, regardless of the type or complexity of this geometric object, Coalesce projects it onto a rectangular bounding box oriented on the lat/long grid | 1
 | NullCheck | Checks for null field values | 0
