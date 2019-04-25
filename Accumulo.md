@@ -54,6 +54,10 @@ This implementation connects to a Accumulo datastore.
     accumulo shell -u <username> -p '<password>'
     deletetable -f -p Coalesce.*
 
-## Restart a Dead Tablet Server
+## Start Tablet Server
 
     systemctl start accumulo-tserver
+
+## Start Name Node
+
+   systemctl start hadoop-hdfs-namenode
