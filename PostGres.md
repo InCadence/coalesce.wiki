@@ -25,3 +25,14 @@ This implementation connects to a Postgres datastore.
         </property>
         <property name="schema" value="coalesce" />
     </bean>
+
+## Commands
+
+### Connect
+    psql <database> -U <username>
+### Change Database
+    \c <databasename>
+### List Tables
+    \dt 
+### Help
+    \?
