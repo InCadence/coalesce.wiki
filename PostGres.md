@@ -36,3 +36,9 @@ This implementation connects to a Postgres datastore.
     \dt 
 ### Help
     \?
+
+## Docker
+
+https://hub.docker.com/_/postgres
+
+    docker run --name some-postgres -e POSTGRES_PASSWORD=postgres -d postgres
