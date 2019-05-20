@@ -172,7 +172,7 @@ In a create operation (POST), the server generates the template key as a hash of
 
     /templates/<key>[/<format>]
 
-For an update (PUT), the template representation _must_ include the entity UUID key, which must match the key in the endpoint (this is a quality check, to help prevent accidental updates to the wrong templates). Updating templates may have unpredictable consequences, depending on the persistor and its settings (especially caching settings).  If a template update is unavoidable, a server/container restart or other measures may be necessary (for example, in Elasticsearch, it may be necessary to delete the index in question).
+For an update (PUT), the template representation _must_ include the entity UUID key, which must match the key in the endpoint (this is a quality check, to help prevent accidental updates to the wrong templates). Updating templates--rather than creating a new template, with a different version number--may have unpredictable consequences, depending on the persistor and its settings (especially caching settings).  If a template update is unavoidable, a server/container restart or other measures may be necessary (for example, in Elasticsearch, it may be necessary to delete the index in question).
 
 For some persistors (e.g., the default Apache Derby), deleting templates is not implemented, and attempting to delete a template will produce a status code of 500 ("Server Error").
 
