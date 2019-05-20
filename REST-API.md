@@ -13,7 +13,7 @@ _An important note:_  for retrieving data, the [search endpoint](#search) is muc
 # Search
 
 ## Endpoint
-    /cxf/data/search/complex
+    /search/complex
 
 All requests for a search can be made to this endpoint (the "simple" search endpoint is deprecated), as POST operations.  A search query forms the data block of a search request, and must include a search filter object ("group"), a "propertyNames" object (for the fields to be returned), and a "pageSize"; a "pageNumber" and a "sortBy" object are optional--see the [Search Query Data Format](#search-request-data-format) below for details.  A query can also include a "type", which should be name of the entity template that defines the type of entity being searched for (that is, the "name" field in the default "CoalesceEntity" recordset)--but this key is not required when the type of entity can be inferred from the recordset specified in the search criteria (see below).
 
