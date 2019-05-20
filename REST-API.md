@@ -136,7 +136,7 @@ For a create (POST) operation, the data block should consist of a JSON or XML re
 
     /entity/<key>[/<format>]
 
-For an update (PUT) operation, the data block should consist of a JSON or XML representation of the entity in question; this representation _must_ include the entity UUID key, which must match the key in the endpoint (this is a quality check, to help prevent accidental updates to the wrong entities).  If a partial entity is uploaded (for example, an entity with records missing some fields, or with a recordset missing some records), the server will fill in empty attributes with the values of the existing entity.
+For an update (PUT) operation, the data block should consist of a JSON or XML representation of the entity in question.  This representation _must_ include not only the updated field(s), but all fields in the original, and all of the original's UUID keys (not only the entity's keys, but all section, recordset, and record keys).  Failure to match keys will result in the creation of duplicate records within the modified entity.
 
 Note that retrieving an entity via the entity API is not as efficient as using the [search API](#search)--unless retrieving the entire entity, with all its fields, in XML form, is required.
 
