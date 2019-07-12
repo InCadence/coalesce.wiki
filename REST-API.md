@@ -172,8 +172,6 @@ In a create operation (POST), the server generates the template key as a hash of
 
     /templates/<key>[/<format>]
 
-Reading a template (GET) produces slightly different results between XML and JSON forms:  the server returns no "dateCreated" field for XML templates; however, it creates JSON templates at bootup from their XML counterparts, which results in the insertion of an essentially arbitrary date in this field.  Creating a new entity from a JSON template will therefore result in an incorrect "dateCreated", unless this default value is replaced with a genuine date or a null.
-
 For an update (PUT), the template representation _must_ include the entity UUID key, which must match the key in the endpoint (this is a quality check, to help prevent accidental updates to the wrong templates). Updating a template--rather than creating a new template, with a different version number--may have unpredictable consequences, depending on the persistor and its settings (especially caching settings).  If a template update is unavoidable, a server/container restart or other measures may be necessary (for example, in Elasticsearch, it may be necessary to delete the index in question).
 
 For some persistors (e.g., the default Apache Derby), deleting templates is not implemented, and attempting to delete a template will produce a status code of 500 ("Server Error").
@@ -183,6 +181,8 @@ For some persistors (e.g., the default Apache Derby), deleting templates is not 
 | GET | Retrieves an entity template | 200 | xml, json | JSON | 
 | PUT | Updates an entity template | 204 | xml, json  | JSON | 
 | DELETE | Marks an entity template as deleted | 204 | xml, json  | JSON | 
+
+Reading a template (GET) produces slightly different results between XML and JSON forms:  the server returns no "dateCreated" field for XML templates; however, it creates JSON templates at bootup from their XML counterparts, which results in the insertion of an essentially arbitrary date in this field.  Creating a new entity from a JSON template will therefore result in an incorrect "dateCreated", unless this default value is replaced with a genuine date or a null.
 
     /templates/<key>/register
 
