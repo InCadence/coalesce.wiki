@@ -127,7 +127,7 @@ These operators are a subset of the most commonly used [OGC search operators](ht
 
     /entity[/<format>]
 
-For a create (POST) operation, the data block should consist of a JSON or XML representation of the entity in question.  Including a UUID key as part of the entity is optional, and if none is included, the server generates one randomly; in either case, the server returns the new entity's key as the content of the response.  If a partial entity is uploaded (for example, an entity with records missing some fields, or with a recordset missing some records), the server will fill in empty attributes with default or null values.
+For a create (POST) operation, the data block should consist of a JSON or XML representation of the entity in question.  Including a UUID key as part of the entity is optional, and if none is included, the server generates one randomly; in either case, the server returns the new entity's key as the content of the response.  Likewsie, the server will replace a missing or null "dateCreated" field with the current time, and it will overwrite any value provided in the "lastModified" field, again using the current time.  If a partial entity is uploaded (for example, an entity with records missing some fields, or with a recordset missing some records), the server will fill in empty attributes with default or null values.
 
 | Method | Action | Status Code | Formats | Default Format |
 | --- | --- | --- | --- |--- |
@@ -172,7 +172,9 @@ In a create operation (POST), the server generates the template key as a hash of
 
     /templates/<key>[/<format>]
 
-For an update (PUT), the template representation _must_ include the entity UUID key, which must match the key in the endpoint (this is a quality check, to help prevent accidental updates to the wrong templates). Updating templates--rather than creating a new template, with a different version number--may have unpredictable consequences, depending on the persistor and its settings (especially caching settings).  If a template update is unavoidable, a server/container restart or other measures may be necessary (for example, in Elasticsearch, it may be necessary to delete the index in question).
+Reading a template (GET) produces slightly different results between XML and JSON forms:  the server returns no "dateCreated" field for XML templates; however, it creates JSON templates at bootup from their XML counterparts, which results in the insertion of an essentially arbitrary date in this field.  Creating a new entity from a JSON template will therefore result in an incorrect "dateCreated", unless this default value is replaced with a genuine date or a null.
+
+For an update (PUT), the template representation _must_ include the entity UUID key, which must match the key in the endpoint (this is a quality check, to help prevent accidental updates to the wrong templates). Updating a template--rather than creating a new template, with a different version number--may have unpredictable consequences, depending on the persistor and its settings (especially caching settings).  If a template update is unavoidable, a server/container restart or other measures may be necessary (for example, in Elasticsearch, it may be necessary to delete the index in question).
 
 For some persistors (e.g., the default Apache Derby), deleting templates is not implemented, and attempting to delete a template will produce a status code of 500 ("Server Error").
 
