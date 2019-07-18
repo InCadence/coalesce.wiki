@@ -2,9 +2,6 @@ All of these endpoints are hosted behind the server bean, which defaults to the 
 
     /cxf/data
 
-To get a list of endpoints for a given path:
-    /cxf/data/search?_wadl
-
 By default, the API directs all queries to the primary persistor for each operation in question.  However, the Coalesce blueprints may be configured to allow secondary persistors to be addressed directly.  If this is the case, a secondary persistor may be addressed by substituting an appropriate fragment for "data" in the endpoint:  e.g., "cxf/elastic" for an Elasticsearch persistor.
 
 Create operations always require a POST, while update operations always require a PUT. A PUT is used even when an update operation updates multiple objects, and therefore doesn't include an object key in the endpoint. 
@@ -16,6 +13,7 @@ _An important note:_  for retrieving data, the [search endpoint](#search) is muc
 # Search
 
 ## Endpoint
+    /search?_wadl
     /search/complex
 
 All requests for a search can be made to this endpoint (the "simple" search endpoint is deprecated), as POST operations.  A search query forms the data block of a search request, and must include a search filter object ("group"), a "propertyNames" object (for the fields to be returned), and a "pageSize"; a "pageNumber" and a "sortBy" object are optional--see the [Search Query Data Format](#search-request-data-format) below for details.  A query can also include a "type", which should be name of the entity template that defines the type of entity being searched for (that is, the "name" field in the default "CoalesceEntity" recordset)--but this key is not required when the type of entity can be inferred from the recordset specified in the search criteria (see below).
