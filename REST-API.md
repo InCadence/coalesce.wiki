@@ -2,6 +2,10 @@ All of these endpoints are hosted behind the server bean, which defaults to the 
 
     /cxf/data
 
+To get a list of endpoints for a given path:
+
+   /cxf/data/search?_wadl
+
 By default, the API directs all queries to the primary persistor for each operation in question.  However, the Coalesce blueprints may be configured to allow secondary persistors to be addressed directly.  If this is the case, a secondary persistor may be addressed by substituting an appropriate fragment for "data" in the endpoint:  e.g., "cxf/elastic" for an Elasticsearch persistor.
 
 Create operations always require a POST, while update operations always require a PUT. A PUT is used even when an update operation updates multiple objects, and therefore doesn't include an object key in the endpoint. 
