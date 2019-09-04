@@ -1,6 +1,7 @@
-## Pulling Image from Nexus
+## Pulling Image from a Repository
 
-If the Nexus server you're logging into does not support HTTPS you will have to add an insecure registry to your Docker daemon. Open Docker preferences, navigate to daemon settings, and add insecure registry as nexusIP:port. To verify configuration, run: 
+Normally, pulling a Docker image from a repository and running it are accomplished with a single command--see the example in [Running Image](https://github.com/InCadence/coalesce/wiki/Docker-Image#running-image), below.
+If the server you're logging into does not support HTTPS you will have to add an insecure registry to your Docker daemon. Open Docker preferences, navigate to daemon settings, and add insecure registry as nexusIP:port. To verify configuration, run: 
 
     docker login nexusip:port
 
@@ -10,7 +11,7 @@ Please refer to [Karaf Distribution](https://github.com/InCadence/coalesce/wiki/
 
 ## Running Image
 
-You will need to map ports 8181 for http access and 8101 for ssh. You can start a Coalesce image with the following command.
+You will need to map ports 8181 for http access and 8101 for ssh. You can start a Coalesce image with the following command. If the image in question does not exist on your computer, it will be downloaded from the repository (normally Docker Hub).
 
     docker run --name coalesce -p 127.0.0.1:8181:8181 -p 127.0.0.1:8101:8101 <image_name>
 For example:
