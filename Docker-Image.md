@@ -1,6 +1,7 @@
 ## Pulling Image from a Repository
 
 Normally, pulling a Docker image from a repository and running it are accomplished with a single command--see the example in [Running Image](https://github.com/InCadence/coalesce/wiki/Docker-Image#running-image), below.
+
 If the server you're logging into does not support HTTPS you will have to add an insecure registry to your Docker daemon. Open Docker preferences, navigate to daemon settings, and add insecure registry as nexusIP:port. To verify configuration, run: 
 
     docker login nexusip:port
