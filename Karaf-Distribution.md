@@ -16,7 +16,7 @@ Most developers will use the "docker-compose.yml" file in the project root direc
 
 If this is the first time compiling, it may fail on the dist profile.  Cd to coalesce/src/Coalesce.Dist and compile in that directory.  Subsequent compiles will be fine.
 
-### Run Local Instance
+### Run a Local Instance
 
 4. Copy Tarball
 
@@ -59,7 +59,7 @@ Or
     password: karaf
 </pre>
 
-### Run Docker Instance
+### Run a Docker Instance
 
 4. Run Image
 
@@ -75,6 +75,10 @@ Or
 </pre>
 
 Refer to [Docker](https://github.com/InCadence/coalesce/wiki/Docker-Image) for more details about running as Docker.
+
+### Troubleshooting Karaf
+
+If you weren't able to connect after starting the application, a handful of brief [troubleshooting steps](https://github.com/InCadence/coalesce/wiki/Troubleshooting-Karaf) should resolve the problem.
 
 ## Configuration
 
