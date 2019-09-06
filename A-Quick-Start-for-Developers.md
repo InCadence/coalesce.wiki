@@ -6,6 +6,8 @@ To expose the [REST API](https://github.com/InCadence/coalesce/wiki/REST-API), m
 * [Karaf Distribution](https://github.com/InCadence/coalesce/wiki/Karaf-Distribution) for compiling the code
 * or [Docker Image](https://github.com/InCadence/coalesce/wiki/Docker-Image) for using an existing image
 
+Check to make sure Karaf is working by navigating to the [Coalesce homepage](https://localhost:8181/home) (there won't be much to look at here, but you should be able to reach it).  If you can't route to the homepage, a handful of brief [troubleshooting steps](https://github.com/InCadence/coalesce/wiki/Troubleshooting-Karaf) should resolve the problem.
+
 ## Install Intellij or another IDE for Java
 
 https://www.jetbrains.com/idea/
