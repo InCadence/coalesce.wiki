@@ -1,4 +1,4 @@
-# How to Add Coalesce to your Java Project
+# How to Add Coalesce to Your Project
 
 ## Running Coalesce Server
 
