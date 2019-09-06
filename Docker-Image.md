@@ -60,3 +60,7 @@ Restarts the container. Use to pick up local changes if you have mounted your .m
 Opens a bash prompt within the container. Karaf is installed at /opt/karaf.
 
     winpty docker exec -it coalesce bash
+
+## Configuration
+
+See the [Karaf Distribution](https://github.com/InCadence/coalesce/wiki/Karaf-Distribution#Configuration) page for information on configuring Karaf.
