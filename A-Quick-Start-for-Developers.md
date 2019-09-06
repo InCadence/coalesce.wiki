@@ -2,7 +2,7 @@
 
 ## Running Coalesce Server
 
-Refer to 
+Most users will use the "docker-compose.yml" file in the project root directory to build a Docker installation of Coalesce that includes containers for linked services, such as Elasticsearch. However, it's also possible to build and run a standalone Coalesce container.  For the latter, refer to:
 * [Karaf Distribution](https://github.com/InCadence/coalesce/wiki/Karaf-Distribution) for compiling the code
 * or [Docker Image](https://github.com/InCadence/coalesce/wiki/Docker-Image) for using an existing image
 
