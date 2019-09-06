@@ -1,6 +1,6 @@
 Most developers will use the "docker-compose.yml" file in the project root directory to build a Docker/Karaf installation of Coalesce that includes containers for linked services and persistors, such as Elasticsearch. However, it's also possible to download and run a bare-bones Coalesce container.
 
-## Pulling Image from a Repository
+## Pulling the Image from a Repository
 
 Normally, pulling a Docker image from a repository and running it are accomplished with a single command--see the example in [Running Image](https://github.com/InCadence/coalesce/wiki/Docker-Image#running-image), below.
 
@@ -8,11 +8,11 @@ If the server you're logging into does not support HTTPS you will have to add an
 
     docker login nexusip:port
 
-## Building Image Locally
+## Building the Image Locally
 
 Please refer to [Karaf Distribution](https://github.com/InCadence/coalesce/wiki/Karaf-Distribution).
 
-## Running Image
+## Running the Image
 
 You will need to map ports 8181 for http access and 8101 for ssh. You can start a Coalesce image with the following command. If the image in question does not exist on your computer, it will be downloaded from the repository (normally Docker Hub).
 
@@ -21,7 +21,11 @@ For example:
 
     docker run --name coalesce -p 127.0.0.1:8181:8181 -p 127.0.0.1:8101:8101 incadencecorp/coalesce-karaf:0.0.40
 
-## Mounting Local Maven Repository
+## Troubleshooting Karaf
+
+Check to make sure Karaf is working by navigating to the [Coalesce homepage](https://localhost:8181/home) (there won't be much to look at here, but you should be able to reach it).  If you can't route to the homepage, a handful of brief [troubleshooting steps](https://github.com/InCadence/coalesce/wiki/Troubleshooting-Karaf) should resolve the problem.
+
+## Mounting the Local Maven Repository
 
 You can mount your local Maven repository so code changes are picked up when restarting by adding the -v argument like so:
 
