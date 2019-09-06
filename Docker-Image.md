@@ -1,4 +1,4 @@
-Most developers will use the "docker-compose.yml" file in the project root directory to build a Docker/Karaf installation of Coalesce that includes containers for linked services and persistors, such as Elasticsearch. However, it's also possible to build and run a standalone Coalesce container.
+Most developers will use the "docker-compose.yml" file in the project root directory to build a Docker/Karaf installation of Coalesce that includes containers for linked services and persistors, such as Elasticsearch. However, it's also possible to download and run a bare-bones Coalesce container.
 
 ## Pulling Image from a Repository
 
