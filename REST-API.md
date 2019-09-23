@@ -102,7 +102,7 @@ The default value of "matchCase" is `true`, but some persistors and fields do no
 | Operator | Function | 
 | --- | --- |
 | AND | Finds values that match all of multiple queries | 
-| OR | Finds values that match any of multiple query | 
+| OR | Finds values that match any of multiple queries | 
 
 ## Search Criteria Operators
 
