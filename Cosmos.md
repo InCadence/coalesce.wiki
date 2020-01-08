@@ -12,8 +12,7 @@ This implementation connects to a Cosmos datastore.
     persister-cosmos-feature
 
 ### Bean
-    <bean id="accumulo" 
-        class="com.incadencecorp.coalesce.framework.persistance.cosmos.CosmosSearchPersistor">
+    <bean id="cosmos" class="com.incadencecorp.coalesce.framework.persistance.cosmos.CosmosSearchPersistor">
         <argument>
             <bean class="com.incadencecorp.coalesce.framework.PropertyMapLoader">
                 <argument>
