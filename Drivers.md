@@ -1,6 +1,7 @@
 # Synchronizer Drivers
 
 ## Overview
+Executes scans and performs operations in sequential order on the results of the scan. Any additional required columns will be passed to the scanner and appear within the results.
 
 ## Interval Driver
 
