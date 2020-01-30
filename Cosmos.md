@@ -34,5 +34,6 @@ This implementation connects to a Cosmos datastore.
 
 ### Import Public Key
 
-    keytool -import -trustcacerts -keystore /c/Program\ Files/Java/jdk1.8.0_131/jre/lib/security/cacerts -storepass changeit -alias cosmos -import -file cosmos.cer
+    keytool -delete -alias cosmos -keystore /c/Program\ Files/Java/jdk1.8.0_131/jre/lib/security/cacerts
+    keytool -import -trustcacerts -keystore /c/Program\ Files/Java/jdk1.8.0_131/jre/lib/security/cacerts -storepass changeit -alias cosmos -file cosmos.cer
 
