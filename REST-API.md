@@ -135,7 +135,7 @@ For a create (POST) operation, the data block should consist of a JSON or XML re
 | Method | Action | Status Code | Formats | Default Format |
 | --- | --- | --- | --- |--- |
 | POST | Creates a new entity | 200 | xml, json  | JSON | 
-| DELETE | Marks a list of entity keys as deleted | 204 | json | JSON | 
+| DELETE | Marks the entities as deleted | 204 | json | JSON | 
 
     /entity/<key>[/<format>]
 
@@ -171,7 +171,7 @@ In a create operation (POST), the server generates the template key as a hash of
 | Method | Action | Status Code | Formats | Default Format | 
 | --- | --- | --- | --- | --- |
 | POST | Creates a new entity template | 200 | xml, json  | JSON | 
-| GET | Retrieves a list of registered templates | 200 | json | JSON | 
+| GET | Retrieves a list of saved templates | 200 | json | JSON | 
 
     /templates/<key>[/<format>]
 
@@ -184,7 +184,7 @@ For some persistors (e.g., the default Apache Derby), deleting templates is not 
 | Method | Action | Status Code | Formats | Default Format | 
 | --- | --- | --- | --- | --- |
 | GET | Retrieves an entity template | 200 | xml, json | JSON | 
-| PUT | Updates an entity template | 204 | xml, json  | JSON | 
+| PUT | Updates an existing entity template | 204 | xml, json  | JSON | 
 | DELETE | Marks an entity template as deleted | 204 | xml, json  | JSON | 
 
     /templates/<key>/register
@@ -306,16 +306,16 @@ Note that retrieving an entity's linkages via the linkage API is not as efficien
 
 | Method | Action | Status Code | Format | 
 | --- | --- | --- | --- |
-| GET | Gets all the properties and their values | 200 | JSON | 
-| POST| Gets the values of multiple properties (passed in as an array) | 200 | JSON | 
+| GET | Gets all properties as key / value pairs | 200 | JSON | 
+| POST| Gets properties as key / value pairs of specified properties (passed in as an array) | 200 | JSON | 
 | PUT| Updates the values of multiple properties | 204 | JSON | 
 
     /property/<property name>
 
 | Method | Action | Status Code | Format | 
 | --- | --- | --- | --- |
-| GET | Gets the property value | 200 | Text | 
-| PUT| Sets the property value | 204 | Text | 
+| GET | Gets the property's value | 200 | Text | 
+| PUT| Updates the property's value | 204 | Text | 
 
     /property/<filename>.json
 
@@ -323,14 +323,14 @@ This endpoint operates on an entire properties file, rather than a single proper
 
 | Method | Action | Status Code | Format | 
 | --- | --- | --- | --- |
-| GET | Gets the json document | 200 | JSON | 
-| PUT| Saves the json document | 204 | JSON | 
+| GET | Gets the JSON document | 200 | JSON | 
+| PUT| Saves the JSON document | 204 | JSON | 
 
 ## Configuration
 
 By default client side properties are stored in config/client.properties and you don't need to specify any properties when defining the bean. The following shows how you can override this behavior. You can switch the connector to any connector to pull settings from memory or any other implementation.
 
-    <bean class="com.incadencecorp.coalesce.services.common.jaxrs.BlueprintControllerJaxRS">
+    <bean class="com.incadencecorp.coalesce.services.common.jaxrs.PropertyControllerJaxRS">
         <property name="key" value="client.properties" />
         <property name="connector">
             <bean class="com.incadencecorp.unity.common.connectors.FilePropertyConnector" >
